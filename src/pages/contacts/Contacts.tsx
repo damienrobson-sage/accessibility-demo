@@ -23,11 +23,7 @@ function Contacts() {
         </div>
         <Box display="flex" alignItems="center" gap={2}>
           <div>
-            {/* <Button onClick={() => (window.location.href = "/contacts/add")}>
-              Add Contact
-            </Button> */}
             <div
-              role="button"
               tabIndex={-1}
               onClick={() => (window.location.href = "/contacts/add")}
             >
