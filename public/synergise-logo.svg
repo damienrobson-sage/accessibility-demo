@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title desc">
+<title id="title">Synergise</title>
+<desc id="desc">A flowing S formed by two complementary interlocking ribbons in violet and teal.</desc>
+<g>
+<path fill="#6254E8" d="M112 0H60C26.863 0 0 26.863 0 60s26.863 60 60 60h24V88H60C44.536 88 32 75.464 32 60s12.536-28 28-28h52Z" />
+<path fill="#12B8A6" d="M32 144h52c33.137 0 60-26.863 60-60s-26.863-60-60-60H60v32h24c15.464 0 28 12.536 28 28s-12.536 28-28 28H32Z" />
+</g>
+</svg>
