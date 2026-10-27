@@ -51,12 +51,54 @@ const INITIAL_NOTES: NoteEntry[] = [
 ];
 
 const INITIAL_ACTIVITIES: ActivityEntry[] = [
-  { id: 1, entityType: "contact", entityId: 1, kind: "call", summary: "Discovery call with Alice", occurredAt: "2026-10-01T09:00:00Z" },
-  { id: 2, entityType: "contact", entityId: 1, kind: "email", summary: "Sent product overview deck", occurredAt: "2026-10-02T16:20:00Z" },
-  { id: 3, entityType: "contact", entityId: 1, kind: "note", summary: "Note added by Sam Taylor", occurredAt: "2026-10-12T10:30:00Z" },
-  { id: 4, entityType: "company", entityId: 1, kind: "meeting", summary: "On-site demo at Acme Corp", occurredAt: "2026-09-24T13:00:00Z" },
-  { id: 5, entityType: "company", entityId: 1, kind: "note", summary: "Note added by Priya Patel", occurredAt: "2026-10-03T14:05:00Z" },
-  { id: 6, entityType: "company", entityId: 13, kind: "deal", summary: "Deal \"Paper supply CRM rollout\" moved to Won", occurredAt: "2026-10-20T11:00:00Z" },
+  {
+    id: 1,
+    entityType: "contact",
+    entityId: 1,
+    kind: "call",
+    summary: "Discovery call with Alice",
+    occurredAt: "2026-10-01T09:00:00Z",
+  },
+  {
+    id: 2,
+    entityType: "contact",
+    entityId: 1,
+    kind: "email",
+    summary: "Sent product overview deck",
+    occurredAt: "2026-10-02T16:20:00Z",
+  },
+  {
+    id: 3,
+    entityType: "contact",
+    entityId: 1,
+    kind: "note",
+    summary: "Note added by Sam Taylor",
+    occurredAt: "2026-10-12T10:30:00Z",
+  },
+  {
+    id: 4,
+    entityType: "company",
+    entityId: 1,
+    kind: "meeting",
+    summary: "On-site demo at Acme Corp",
+    occurredAt: "2026-09-24T13:00:00Z",
+  },
+  {
+    id: 5,
+    entityType: "company",
+    entityId: 1,
+    kind: "note",
+    summary: "Note added by Priya Patel",
+    occurredAt: "2026-10-03T14:05:00Z",
+  },
+  {
+    id: 6,
+    entityType: "company",
+    entityId: 13,
+    kind: "deal",
+    summary: 'Deal "Paper supply CRM rollout" moved to Won',
+    occurredAt: "2026-10-20T11:00:00Z",
+  },
 ];
 
 const CURRENT_USER = "Sam Taylor";
@@ -64,8 +106,10 @@ const CURRENT_USER = "Sam Taylor";
 const matches = (ref: EntityRef) => (item: EntityRef) =>
   item.entityType === ref.entityType && item.entityId === ref.entityId;
 
-const byNewest = <T>(getDate: (item: T) => string) => (a: T, b: T) =>
-  getDate(b).localeCompare(getDate(a));
+const byNewest =
+  <T>(getDate: (item: T) => string) =>
+  (a: T, b: T) =>
+    getDate(b).localeCompare(getDate(a));
 
 export function useActivities(ref?: EntityRef) {
   const [activities, setActivities] = usePersistentState(

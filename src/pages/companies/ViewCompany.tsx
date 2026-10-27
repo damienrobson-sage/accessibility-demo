@@ -59,8 +59,12 @@ function ViewCompany() {
               <Dt>Website</Dt>
               <Dd>
                 {company.website ? (
-                  // A11Y-FAIL (WCAG 3.2.5 Change on Request / G201): opens a new window with no warning.
-                  <Link href={company.website} target="_blank" rel="noopener noreferrer">
+                  // A11Y-FAIL (3.2.5 Change on Request / G201): opens a new window with no warning.
+                  <Link
+                    href={company.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     Website
                   </Link>
                 ) : (
@@ -75,7 +79,7 @@ function ViewCompany() {
               <Dd>{company.employees?.toLocaleString("en-GB") ?? "Unknown"}</Dd>
             </Dl>
 
-            {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): visual heading not marked up as a heading. */}
+            {/* A11Y-FAIL (1.3.1 Info and Relationships): visual heading not marked up as a heading. */}
             <Typography variant="strong" fontSize="24px" display="block" mb={2}>
               Contacts
             </Typography>
@@ -94,7 +98,7 @@ function ViewCompany() {
                   {companyContacts.map((contact) => (
                     <FlatTableRow key={contact.id}>
                       <FlatTableRowHeader>
-                        {/* A11Y-FAIL (WCAG 2.4.4 Link Purpose): every row has an identical "More" link. */}
+                        {/* A11Y-FAIL (2.4.4 Link Purpose): every row has an identical "More" link. */}
                         {contact.firstName} {contact.lastName}{" "}
                         <Link href={`/contacts/${contact.id}`}>More</Link>
                       </FlatTableRowHeader>
@@ -126,7 +130,7 @@ function ViewCompany() {
                     <FlatTableRow key={deal.id}>
                       <FlatTableRowHeader>{deal.title}</FlatTableRowHeader>
                       <FlatTableCell>
-                        {/* A11Y-FAIL (WCAG 1.4.3 Contrast (Minimum)): stage text is pale grey on white. */}
+                        {/* A11Y-FAIL (1.4.3 Contrast (Minimum)): stage text is pale grey on white. */}
                         <Typography color="#c8c8c8" m={0}>
                           {getStage(deal.stage).label}
                         </Typography>

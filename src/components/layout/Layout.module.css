@@ -26,6 +26,6 @@
   height: 100%;
   overflow-y: auto;
   padding: 24px;
-  /* A11Y-FAIL (WCAG 1.4.10 Reflow): fixed minimum width forces horizontal scrolling at 320 CSS px. */
+  /* A11Y-FAIL (1.4.10 Reflow): fixed minimum width forces horizontal scrolling at 320 CSS px. */
   min-width: 1100px;
 }

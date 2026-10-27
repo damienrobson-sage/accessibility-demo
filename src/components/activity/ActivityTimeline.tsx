@@ -31,32 +31,34 @@ function ActivityTimeline({
   }
 
   return (
-    // A11Y-FAIL (WCAG 1.3.1 Info and Relationships / 4.1.2 Name, Role, Value): the whole table is hidden from assistive technology.
+    // A11Y-FAIL (1.3.1 Info and Relationships / 4.1.2 Name, Role, Value): the whole table is hidden from assistive technology.
     <div aria-hidden="true">
-    {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): caption removed, so the table has no accessible name. */}
-    <FlatTable colorTheme="transparent-white" title={caption}>
-      <FlatTableHead>
-        <FlatTableRow>
-          {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): column headers marked up as data cells. */}
-          <FlatTableCell>Date</FlatTableCell>
-          <FlatTableCell>Type</FlatTableCell>
-          <FlatTableCell>Summary</FlatTableCell>
-        </FlatTableRow>
-      </FlatTableHead>
-      <FlatTableBody>
-        {activities.map((activity) => (
-          <FlatTableRow key={activity.id}>
-            <FlatTableCell>{formatDateTime(activity.occurredAt)}</FlatTableCell>
-            <FlatTableCell>
-              <Pill pillRole="status" colorVariant="neutral">
-                {ACTIVITY_LABELS[activity.kind]}
-              </Pill>
-            </FlatTableCell>
-            <FlatTableCell>{activity.summary}</FlatTableCell>
+      {/* A11Y-FAIL (1.3.1 Info and Relationships): caption removed, so the table has no accessible name. */}
+      <FlatTable colorTheme="transparent-white" title={caption}>
+        <FlatTableHead>
+          <FlatTableRow>
+            {/* A11Y-FAIL (1.3.1 Info and Relationships): column headers marked up as data cells. */}
+            <FlatTableCell>Date</FlatTableCell>
+            <FlatTableCell>Type</FlatTableCell>
+            <FlatTableCell>Summary</FlatTableCell>
           </FlatTableRow>
-        ))}
-      </FlatTableBody>
-    </FlatTable>
+        </FlatTableHead>
+        <FlatTableBody>
+          {activities.map((activity) => (
+            <FlatTableRow key={activity.id}>
+              <FlatTableCell>
+                {formatDateTime(activity.occurredAt)}
+              </FlatTableCell>
+              <FlatTableCell>
+                <Pill pillRole="status" colorVariant="neutral">
+                  {ACTIVITY_LABELS[activity.kind]}
+                </Pill>
+              </FlatTableCell>
+              <FlatTableCell>{activity.summary}</FlatTableCell>
+            </FlatTableRow>
+          ))}
+        </FlatTableBody>
+      </FlatTable>
     </div>
   );
 }

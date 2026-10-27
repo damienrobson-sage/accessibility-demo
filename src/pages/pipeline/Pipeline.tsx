@@ -53,8 +53,11 @@ function Pipeline() {
           subheader="Drag deals between stages, or use each deal's menu to move it."
           divider={false}
         />
-        {/* A11Y-FAIL (WCAG 2.1.1 Keyboard / 4.1.2 Name, Role, Value): clickable div instead of a button; not focusable, no role. */}
-        <div className={styles["fake-button"]} onClick={() => setAddDealOpen(true)}>
+        {/* A11Y-FAIL (2.1.1 Keyboard / 4.1.2 Name, Role, Value): clickable div instead of a button; not focusable, no role. */}
+        <div
+          className={styles["fake-button"]}
+          onClick={() => setAddDealOpen(true)}
+        >
           + Add deal
         </div>
       </Box>
@@ -65,7 +68,7 @@ function Pipeline() {
           const total = stageDeals.reduce((sum, d) => sum + d.value, 0);
 
           return (
-            // A11Y-FAIL (WCAG 1.3.1 Info and Relationships): columns are unlabelled divs; no region or heading structure.
+            // A11Y-FAIL (1.3.1 Info and Relationships): columns are unlabelled divs; no region or heading structure.
             <div
               key={stage.id}
               className={`${styles.column} ${
@@ -90,7 +93,7 @@ function Pipeline() {
                 <div
                   key={deal.id}
                   draggable
-                  // A11Y-FAIL (WCAG 2.4.3 Focus Order): positive tabindex values scramble the keyboard focus order.
+                  // A11Y-FAIL (2.4.3 Focus Order): positive tabindex values scramble the keyboard focus order.
                   tabIndex={DEAL_STAGES.length - index}
                   className={`${styles.deal} ${
                     draggedDealId === deal.id ? styles["deal-dragging"] : ""
@@ -107,7 +110,9 @@ function Pipeline() {
                 >
                   <DealCard
                     deal={deal}
-                    companyName={getCompany(deal.companyId)?.name ?? "Unknown company"}
+                    companyName={
+                      getCompany(deal.companyId)?.name ?? "Unknown company"
+                    }
                     ownerName={getMember(deal.ownerId)?.name ?? "Unassigned"}
                     onMove={handleMove}
                   />
@@ -124,7 +129,7 @@ function Pipeline() {
         variant="success"
         open={!!message}
         onDismiss={() => setMessage("")}
-        // A11Y-FAIL (WCAG 2.2.1 Timing Adjustable / 4.1.3 Status Messages): confirmation vanishes after 1.5s, too fast to read or be announced.
+        // A11Y-FAIL (2.2.1 Timing Adjustable / 4.1.3 Status Messages): confirmation vanishes after 1.5s, too fast to read or be announced.
         timeout={1500}
         disableAutoFocus
       >

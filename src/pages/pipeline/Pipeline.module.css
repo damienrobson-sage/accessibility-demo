@@ -16,11 +16,11 @@
 }
 
 .column-drop-target {
-  /* A11Y-FAIL (WCAG 1.4.1 Use of Color / 1.4.11 Non-text Contrast): drop target indicated only by a faint colour change. */
+  /* A11Y-FAIL (1.4.1 Use of Color / 1.4.11 Non-text Contrast): drop target indicated only by a faint colour change. */
   background: #eef3f4;
 }
 
-/* A11Y-FAIL (WCAG 2.2.2 Pause, Stop, Hide / 2.3.3 Animation from Interactions): Won column flashes indefinitely with no way to stop it and ignores prefers-reduced-motion. */
+/* A11Y-FAIL (2.2.2 Pause, Stop, Hide / 2.3.3 Animation from Interactions): Won column flashes indefinitely with no way to stop it and ignores prefers-reduced-motion. */
 .column-won {
   animation: flash 0.4s steps(2, start) infinite;
 }
@@ -34,13 +34,13 @@
 .deal {
   margin-bottom: 12px;
   cursor: grab;
-  /* A11Y-FAIL (WCAG 1.4.12 Text Spacing / 1.4.4 Resize Text): fixed height clips content when text is enlarged or spaced. */
+  /* A11Y-FAIL (1.4.12 Text Spacing / 1.4.4 Resize Text): fixed height clips content when text is enlarged or spaced. */
   height: 150px;
   overflow: hidden;
 }
 
 .fake-button {
-  /* A11Y-FAIL (WCAG 1.4.3 Contrast (Minimum)): white text on light green (~2:1). */
+  /* A11Y-FAIL (1.4.3 Contrast (Minimum)): white text on light green (~2:1). */
   background: #7fd88f;
   color: #ffffff;
   padding: 4px 8px;

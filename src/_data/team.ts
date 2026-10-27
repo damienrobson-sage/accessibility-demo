@@ -35,14 +35,43 @@ export interface Invitation {
 }
 
 const INITIAL_MEMBERS: TeamMember[] = [
-  { id: 1, name: "Sam Taylor", email: "sam.taylor@synergise.io", role: "Owner", capacity: 6 },
-  { id: 2, name: "Priya Patel", email: "priya.patel@synergise.io", role: "Sales", capacity: 6 },
-  { id: 3, name: "Marcus Chen", email: "marcus.chen@synergise.io", role: "Project manager", capacity: 8 },
-  { id: 4, name: "Ellie Brooks", email: "ellie.brooks@synergise.io", role: "Admin", capacity: 5 },
+  {
+    id: 1,
+    name: "Sam Taylor",
+    email: "sam.taylor@synergise.io",
+    role: "Owner",
+    capacity: 6,
+  },
+  {
+    id: 2,
+    name: "Priya Patel",
+    email: "priya.patel@synergise.io",
+    role: "Sales",
+    capacity: 6,
+  },
+  {
+    id: 3,
+    name: "Marcus Chen",
+    email: "marcus.chen@synergise.io",
+    role: "Project manager",
+    capacity: 8,
+  },
+  {
+    id: 4,
+    name: "Ellie Brooks",
+    email: "ellie.brooks@synergise.io",
+    role: "Admin",
+    capacity: 5,
+  },
 ];
 
 const INITIAL_INVITATIONS: Invitation[] = [
-  { id: 1, email: "jordan.lee@synergise.io", role: "Sales", invitedAt: "2026-10-21" },
+  {
+    id: 1,
+    email: "jordan.lee@synergise.io",
+    role: "Sales",
+    invitedAt: "2026-10-21",
+  },
 ];
 
 const INITIAL_ROLE_PERMISSIONS: Record<Role, PermissionId[]> = {

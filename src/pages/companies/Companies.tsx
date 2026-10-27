@@ -26,14 +26,14 @@ function Companies() {
         subheader={`${companies.length} companies`}
         divider={false}
       />
-      {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): table has no caption or accessible name. */}
+      {/* A11Y-FAIL (1.3.1 Info and Relationships): table has no caption or accessible name. */}
       <FlatTable isZebra>
         <FlatTableHead>
           <FlatTableRow>
             <FlatTableHeader>Name</FlatTableHeader>
             <FlatTableHeader>Industry</FlatTableHeader>
             <FlatTableHeader>City</FlatTableHeader>
-            {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): numeric column headers are empty; meaning is only implied visually. */}
+            {/* A11Y-FAIL (1.3.1 Info and Relationships): numeric column headers are empty; meaning is only implied visually. */}
             <FlatTableHeader align="right">#</FlatTableHeader>
             <FlatTableHeader align="right">£</FlatTableHeader>
           </FlatTableRow>
@@ -48,10 +48,12 @@ function Companies() {
               .reduce((sum, d) => sum + d.value, 0);
 
             return (
-              // A11Y-FAIL (WCAG 2.1.1 Keyboard): rows navigate on mouse click only; the row has no link or keyboard handler.
+              // A11Y-FAIL (2.1.1 Keyboard): rows navigate on mouse click only; the row has no link or keyboard handler.
               <FlatTableRow
                 key={company.id}
-                onClick={() => (window.location.href = `/companies/${company.id}`)}
+                onClick={() =>
+                  (window.location.href = `/companies/${company.id}`)
+                }
               >
                 <FlatTableRowHeader>{company.name}</FlatTableRowHeader>
                 <FlatTableCell>{company.industry}</FlatTableCell>

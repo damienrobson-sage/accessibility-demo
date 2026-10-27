@@ -31,9 +31,7 @@ function read<T>(key: string, initialValue: T): T {
  * so e.g. a note added in one tab immediately shows in the activity history.
  */
 export function usePersistentState<T>(key: string, initialValue: T) {
-  const value = useSyncExternalStore(subscribe, () =>
-    read(key, initialValue),
-  );
+  const value = useSyncExternalStore(subscribe, () => read(key, initialValue));
 
   const setValue = useCallback(
     (update: Updater<T>) => {

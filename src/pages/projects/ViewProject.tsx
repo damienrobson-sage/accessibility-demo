@@ -1,6 +1,8 @@
 import Box from "carbon-react/lib/components/box";
 import Button from "carbon-react/lib/components/button/__next__";
-import DateInput, { type DateChangeEvent } from "carbon-react/lib/components/date";
+import DateInput, {
+  type DateChangeEvent,
+} from "carbon-react/lib/components/date";
 import { Dd, Dl, Dt } from "carbon-react/lib/components/definition-list";
 import {
   FlatTable,
@@ -33,17 +35,14 @@ import { formatDate } from "../../utils/format";
 
 function ViewProject() {
   const { id } = useParams();
-  const { getProject, getTasksForProject, addTask, updateTask } =
-    useProjects();
+  const { getProject, getTasksForProject, addTask, updateTask } = useProjects();
   const { getCompany } = useCompanies();
   const { members, getMember } = useTeam();
 
   const [taskTitle, setTaskTitle] = useState("");
   const [assigneeId, setAssigneeId] = useState("");
   const [dueDate, setDueDate] = useState({ formatted: "", raw: "" });
-  const [errors, setErrors] = useState<Partial<Record<keyof Task, string>>>(
-    {},
-  );
+  const [errors, setErrors] = useState<Partial<Record<keyof Task, string>>>({});
 
   const project = getProject(Number(id));
 
@@ -105,7 +104,7 @@ function ViewProject() {
       <Typography variant="h2" mb={2}>
         Tasks
       </Typography>
-      {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): table has no caption, so its purpose isn't conveyed. */}
+      {/* A11Y-FAIL (1.3.1 Info and Relationships): table has no caption, so its purpose isn't conveyed. */}
       <FlatTable mb={4}>
         <FlatTableHead>
           <FlatTableRow>
@@ -121,7 +120,7 @@ function ViewProject() {
               <FlatTableRowHeader>{task.title}</FlatTableRowHeader>
               <FlatTableCell>
                 <Select
-                  // A11Y-FAIL (WCAG 4.1.2 Name, Role, Value): table select has no accessible name.
+                  // A11Y-FAIL (4.1.2 Name, Role, Value): table select has no accessible name.
                   value={task.assigneeId ? String(task.assigneeId) : ""}
                   onChange={(e) =>
                     updateTask(task.id, {
@@ -142,14 +141,15 @@ function ViewProject() {
               <FlatTableCell>{formatDate(task.dueDate)}</FlatTableCell>
               <FlatTableCell>
                 <Select
-                  // A11Y-FAIL (WCAG 4.1.2 Name, Role, Value): table select has no accessible name.
+                  // A11Y-FAIL (4.1.2 Name, Role, Value): table select has no accessible name.
                   value={task.status}
                   onChange={(e) => {
                     updateTask(task.id, {
                       status: e.target.value as TaskStatus,
                     });
-                    // A11Y-FAIL (WCAG 3.2.2 On Input): choosing "Done" unexpectedly navigates away from the page.
-                    if (e.target.value === "Done") window.location.href = "/projects";
+                    // A11Y-FAIL (3.2.2 On Input): choosing "Done" unexpectedly navigates away from the page.
+                    if (e.target.value === "Done")
+                      window.location.href = "/projects";
                   }}
                   size="small"
                 >
@@ -184,7 +184,7 @@ function ViewProject() {
             required
           />
           <Select
-            // A11Y-FAIL (WCAG 3.3.2 Labels or Instructions): visible label removed; only placeholder text remains.
+            // A11Y-FAIL (3.3.2 Labels or Instructions): visible label removed; only placeholder text remains.
             placeholder="Assignee"
             name="assigneeId"
             value={assigneeId}

@@ -46,7 +46,7 @@ function ViewContact() {
         subheader={`${contact.title} at ${contact.company}`}
         backLink="/contacts"
         pills={
-          // A11Y-FAIL (WCAG 1.4.1 Use of Color): status conveyed only by an unlabelled coloured dot.
+          // A11Y-FAIL (1.4.1 Use of Color): status conveyed only by an unlabelled coloured dot.
           <Box
             width="12px"
             height="12px"
@@ -63,7 +63,7 @@ function ViewContact() {
               name={fullName}
               email={contact.email}
               text={contact.title}
-              // A11Y-FAIL (WCAG 1.1.1 Non-text Content): avatar image has meaningless alt text.
+              // A11Y-FAIL (1.1.1 Non-text Content): avatar image has meaningless alt text.
               src="/synergise-logo.svg"
               alt="img_0042"
               size="L"
@@ -83,7 +83,7 @@ function ViewContact() {
               <Dt>Email</Dt>
               <Dd>
                 {contact.email ? (
-                  // A11Y-FAIL (WCAG 2.4.4 Link Purpose): ambiguous link text that doesn't say where it goes.
+                  // A11Y-FAIL (2.4.4 Link Purpose): ambiguous link text that doesn't say where it goes.
                   <Link href={`mailto:${contact.email}`}>Click here</Link>
                 ) : (
                   "Not provided"
@@ -103,7 +103,7 @@ function ViewContact() {
         </Tab>
         <Tab tabId="activity" title="Activity">
           <Box py={3}>
-            {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): heading level skips from h1 to h4. */}
+            {/* A11Y-FAIL (1.3.1 Info and Relationships): heading level skips from h1 to h4. */}
             <Typography variant="h4" mb={2}>
               Activity history
             </Typography>

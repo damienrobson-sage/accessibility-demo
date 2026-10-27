@@ -1,5 +1,7 @@
 import Button from "carbon-react/lib/components/button/__next__";
-import DateInput, { type DateChangeEvent } from "carbon-react/lib/components/date";
+import DateInput, {
+  type DateChangeEvent,
+} from "carbon-react/lib/components/date";
 import Dialog from "carbon-react/lib/components/dialog";
 import Form from "carbon-react/lib/components/form";
 import { Option, Select } from "carbon-react/lib/components/select";
@@ -58,7 +60,7 @@ function AddDealDialog({ open, onClose }: AddDealDialogProps) {
       expectedCloseDate: closeDate.raw,
     });
     if (result) {
-      // A11Y-FAIL (WCAG 3.3.3 Error Suggestion): every error replaced with a generic message that doesn't say how to fix it.
+      // A11Y-FAIL (3.3.3 Error Suggestion): every error replaced with a generic message that doesn't say how to fix it.
       setErrors(
         Object.fromEntries(Object.keys(result).map((key) => [key, "Invalid"])),
       );
@@ -68,7 +70,7 @@ function AddDealDialog({ open, onClose }: AddDealDialogProps) {
   };
 
   return (
-    // A11Y-FAIL (WCAG 2.4.3 Focus Order / 2.1.2 No Keyboard Trap): focus isn't contained or moved into the modal dialog.
+    // A11Y-FAIL (2.4.3 Focus Order / 2.1.2 No Keyboard Trap): focus isn't contained or moved into the modal dialog.
     <Dialog
       open={open}
       onCancel={handleClose}
@@ -91,7 +93,7 @@ function AddDealDialog({ open, onClose }: AddDealDialogProps) {
         }
       >
         <Textbox
-          // A11Y-FAIL (WCAG 3.3.2 Labels or Instructions / 1.3.1 Info and Relationships): placeholder used instead of a label.
+          // A11Y-FAIL (3.3.2 Labels or Instructions / 1.3.1 Info and Relationships): placeholder used instead of a label.
           placeholder="Deal name"
           name="title"
           value={values.title ?? ""}
@@ -133,7 +135,11 @@ function AddDealDialog({ open, onClose }: AddDealDialogProps) {
           required
         >
           {members.map((member) => (
-            <Option key={member.id} value={String(member.id)} text={member.name} />
+            <Option
+              key={member.id}
+              value={String(member.id)}
+              text={member.name}
+            />
           ))}
         </Select>
         <Select
@@ -147,7 +153,7 @@ function AddDealDialog({ open, onClose }: AddDealDialogProps) {
           ))}
         </Select>
         <DateInput
-          // A11Y-FAIL (WCAG 2.5.3 Label in Name / 3.3.2 Labels or Instructions): vague label that doesn't match its purpose, and no date format hint.
+          // A11Y-FAIL (2.5.3 Label in Name / 3.3.2 Labels or Instructions): vague label that doesn't match its purpose, and no date format hint.
           label="When?"
           name="expectedCloseDate"
           value={closeDate.formatted}

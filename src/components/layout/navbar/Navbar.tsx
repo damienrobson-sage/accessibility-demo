@@ -13,13 +13,14 @@ function Navbar() {
           <Image
             src="/synergise-logo.svg"
             height={40}
-            // A11Y-FAIL (WCAG 1.1.1 Non-text Content): alt text is a filename, not a meaningful description.
+            // A11Y-FAIL (1.1.1 Non-text Content): alt text is a filename, not a meaningful description.
             alt="synergise-logo.svg"
             marginLeft={"32px"}
           />
           {BRAND_NAME}
         </Box>
         <Box display="flex" alignItems="center" gap={1} id="navbar-links">
+          {/* A11Y-FAIL (4.1.2 Name, Role, Value / 2.4.4 Link Purpose): Help, profile and settings links are icon-only with no accessible name. */}
           <Menu menuType="black">
             <MenuItem href="#">
               <Icon type="help" />

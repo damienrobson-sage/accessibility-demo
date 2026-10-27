@@ -19,28 +19,32 @@ interface DealCardProps {
 function DealCard({ deal, companyName, ownerName, onMove }: DealCardProps) {
   return (
     <Card spacing="small" draggable>
-      <Box display="flex" justifyContent="space-between" alignItems="flex-start">
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        alignItems="flex-start"
+      >
         <Typography variant="h3" fontSize="16px" mb={1}>
           {deal.title}
         </Typography>
-        {/* A11Y-FAIL (WCAG 2.1.1 Keyboard / 2.5.7 Dragging Movements): keyboard "Move to" menu removed; deals can only be moved by dragging. */}
+        {/* A11Y-FAIL (2.1.1 Keyboard / 2.5.7 Dragging Movements): keyboard "Move to" menu removed; deals can only be moved by dragging. */}
         {false && (
-        <ActionPopover aria-label={`Move ${deal.title}`} rightAlignMenu>
-          {DEAL_STAGES.filter((stage) => stage.id !== deal.stage).map(
-            (stage) => (
-              <ActionPopoverItem
-                key={stage.id}
-                icon="arrow_right"
-                onClick={() => onMove(deal.id, stage.id)}
-              >
-                {`Move to ${stage.label}`}
-              </ActionPopoverItem>
-            ),
-          )}
-        </ActionPopover>
+          <ActionPopover aria-label={`Move ${deal.title}`} rightAlignMenu>
+            {DEAL_STAGES.filter((stage) => stage.id !== deal.stage).map(
+              (stage) => (
+                <ActionPopoverItem
+                  key={stage.id}
+                  icon="arrow_right"
+                  onClick={() => onMove(deal.id, stage.id)}
+                >
+                  {`Move to ${stage.label}`}
+                </ActionPopoverItem>
+              ),
+            )}
+          </ActionPopover>
         )}
       </Box>
-      {/* A11Y-FAIL (WCAG 1.4.3 Contrast (Minimum)): company name is light grey on white. */}
+      {/* A11Y-FAIL (1.4.3 Contrast (Minimum)): company name is light grey on white. */}
       <Typography color="#b0b0b0" mb={1}>
         {companyName}
       </Typography>

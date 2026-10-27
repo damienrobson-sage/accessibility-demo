@@ -21,12 +21,7 @@ import Textbox from "carbon-react/lib/components/textbox";
 import Typography from "carbon-react/lib/components/typography";
 import { useEffect, useState } from "react";
 
-import {
-  PERMISSIONS,
-  ROLES,
-  useTeam,
-  type Role,
-} from "../../_data/team";
+import { PERMISSIONS, ROLES, useTeam, type Role } from "../../_data/team";
 import { formatDate } from "../../utils/format";
 
 function MembersTab() {
@@ -48,7 +43,7 @@ function MembersTab() {
             </FlatTableRowHeader>
             <FlatTableCell>
               <Select
-                // A11Y-FAIL (WCAG 4.1.2 Name, Role, Value): role select has no accessible name.
+                // A11Y-FAIL (4.1.2 Name, Role, Value): role select has no accessible name.
                 value={member.role}
                 onChange={(e) =>
                   updateMemberRole(member.id, e.target.value as Role)
@@ -92,7 +87,7 @@ function InvitationsTab() {
         <Typography variant="h2" mb={2}>
           Invite a team member
         </Typography>
-        {/* A11Y-FAIL (WCAG 4.1.3 Status Messages): success confirmation removed; nothing is announced after sending. */}
+        {/* A11Y-FAIL (4.1.3 Status Messages): success confirmation removed; nothing is announced after sending. */}
         <Form
           onSubmit={handleSubmit}
           saveButton={
@@ -104,7 +99,7 @@ function InvitationsTab() {
           <Textbox
             label="Email address"
             name="email"
-            // A11Y-FAIL (WCAG 1.3.5 Identify Input Purpose): email field is type=text with autocomplete disabled.
+            // A11Y-FAIL (1.3.5 Identify Input Purpose): email field is type=text with autocomplete disabled.
             type="text"
             autoComplete="off"
             value={email}
@@ -145,20 +140,22 @@ function InvitationsTab() {
               <FlatTableRow key={invitation.id}>
                 <FlatTableRowHeader>{invitation.email}</FlatTableRowHeader>
                 <FlatTableCell>{invitation.role}</FlatTableCell>
-                <FlatTableCell>{formatDate(invitation.invitedAt)}</FlatTableCell>
+                <FlatTableCell>
+                  {formatDate(invitation.invitedAt)}
+                </FlatTableCell>
                 <FlatTableCell>
                   <Box display="flex" gap={1}>
                     <Button
                       variantType="tertiary"
                       size="small"
-                      // A11Y-FAIL (WCAG 2.5.3 Label in Name): accessible name doesn't contain the visible label "Resend".
+                      // A11Y-FAIL (2.5.3 Label in Name): accessible name doesn't contain the visible label "Resend".
                       aria-label="Send reminder email"
                       onClick={() => resendInvitation(invitation.id)}
                     >
                       Resend
                     </Button>
-                    {/* A11Y-FAIL (WCAG 4.1.2 Name, Role, Value / 1.1.1 Non-text Content): icon-only button with no accessible name. */}
-                    {/* A11Y-FAIL (WCAG 3.3.4 Error Prevention): destructive action runs immediately with no confirmation or undo. */}
+                    {/* A11Y-FAIL (4.1.2 Name, Role, Value / 1.1.1 Non-text Content): icon-only button with no accessible name. */}
+                    {/* A11Y-FAIL (3.3.4 Error Prevention): destructive action runs immediately with no confirmation or undo. */}
                     <IconButton onClick={() => revokeInvitation(invitation.id)}>
                       <Icon type="bin" />
                     </IconButton>
@@ -202,7 +199,7 @@ function PermissionsTab() {
               </FlatTableRowHeader>
               {ROLES.map((role) => (
                 <FlatTableCell key={role} align="center">
-                  {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships / 4.1.2 Name, Role, Value): checkbox has no label linking it to its role and permission. */}
+                  {/* A11Y-FAIL (1.3.1 Info and Relationships / 4.1.2 Name, Role, Value): checkbox has no label linking it to its role and permission. */}
                   <Checkbox
                     checked={rolePermissions[role].includes(permission.id)}
                     onChange={() => togglePermission(role, permission.id)}
@@ -233,7 +230,7 @@ function Settings() {
   return (
     <>
       <Heading title="Team settings" divider={false} />
-      {/* A11Y-FAIL (WCAG 2.1.4 Character Key Shortcuts): single-key shortcut can't be turned off or remapped. */}
+      {/* A11Y-FAIL (2.1.4 Character Key Shortcuts): single-key shortcut can't be turned off or remapped. */}
       <ShortcutListener />
       <Tabs selectedTabId="members">
         <Tab tabId="members" title="Members">

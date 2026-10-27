@@ -18,7 +18,8 @@ const dateTimeFormatter = new Intl.DateTimeFormat("en-GB", {
   minute: "2-digit",
 });
 
-export const formatCurrency = (value: number) => currencyFormatter.format(value);
+export const formatCurrency = (value: number) =>
+  currencyFormatter.format(value);
 
 export const formatDate = (isoDate: string) =>
   dateFormatter.format(new Date(isoDate));

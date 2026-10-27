@@ -14,7 +14,7 @@ function Layout() {
         <aside id="left-nav" className={styles["sidebar"]}>
           <LeftNav />
         </aside>
-        {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships / 2.4.1 Bypass Blocks): <main> landmark replaced with a plain div. */}
+        {/* A11Y-FAIL (1.3.1 Info and Relationships / 2.4.1 Bypass Blocks): <main> landmark replaced with a plain div. */}
         <div id="main-content" className={styles["content-area"]}>
           <Router />
         </div>

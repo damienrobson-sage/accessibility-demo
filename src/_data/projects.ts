@@ -33,19 +33,90 @@ const KICKOFF_TASKS = [
 ];
 
 const INITIAL_PROJECTS: Project[] = [
-  { id: 1, name: "Dunder Mifflin – Paper supply CRM rollout", companyId: 13, dealId: 6, ownerId: 3, startDate: "2026-10-20", dueDate: "2026-12-19" },
-  { id: 2, name: "Stark Industries – Partner portal", companyId: 18, ownerId: 3, startDate: "2026-09-01", dueDate: "2026-11-14" },
+  {
+    id: 1,
+    name: "Dunder Mifflin – Paper supply CRM rollout",
+    companyId: 13,
+    dealId: 6,
+    ownerId: 3,
+    startDate: "2026-10-20",
+    dueDate: "2026-12-19",
+  },
+  {
+    id: 2,
+    name: "Stark Industries – Partner portal",
+    companyId: 18,
+    ownerId: 3,
+    startDate: "2026-09-01",
+    dueDate: "2026-11-14",
+  },
 ];
 
 const INITIAL_TASKS: Task[] = [
-  { id: 1, projectId: 1, title: "Internal handover from sales", assigneeId: 3, dueDate: "2026-10-22", status: "Done" },
-  { id: 2, projectId: 1, title: "Kick-off meeting with customer", assigneeId: 3, dueDate: "2026-10-27", status: "In progress" },
-  { id: 3, projectId: 1, title: "Agree project plan", assigneeId: 2, dueDate: "2026-11-03", status: "To do" },
-  { id: 4, projectId: 1, title: "Deliver solution", assigneeId: 3, dueDate: "2026-12-04", status: "To do" },
-  { id: 5, projectId: 2, title: "Design review", assigneeId: 4, dueDate: "2026-10-15", status: "Done" },
-  { id: 6, projectId: 2, title: "Build partner sign-up flow", assigneeId: 3, dueDate: "2026-10-30", status: "In progress" },
-  { id: 7, projectId: 2, title: "User acceptance testing", assigneeId: 4, dueDate: "2026-11-07", status: "To do" },
-  { id: 8, projectId: 2, title: "Go-live", assigneeId: 1, dueDate: "2026-11-14", status: "To do" },
+  {
+    id: 1,
+    projectId: 1,
+    title: "Internal handover from sales",
+    assigneeId: 3,
+    dueDate: "2026-10-22",
+    status: "Done",
+  },
+  {
+    id: 2,
+    projectId: 1,
+    title: "Kick-off meeting with customer",
+    assigneeId: 3,
+    dueDate: "2026-10-27",
+    status: "In progress",
+  },
+  {
+    id: 3,
+    projectId: 1,
+    title: "Agree project plan",
+    assigneeId: 2,
+    dueDate: "2026-11-03",
+    status: "To do",
+  },
+  {
+    id: 4,
+    projectId: 1,
+    title: "Deliver solution",
+    assigneeId: 3,
+    dueDate: "2026-12-04",
+    status: "To do",
+  },
+  {
+    id: 5,
+    projectId: 2,
+    title: "Design review",
+    assigneeId: 4,
+    dueDate: "2026-10-15",
+    status: "Done",
+  },
+  {
+    id: 6,
+    projectId: 2,
+    title: "Build partner sign-up flow",
+    assigneeId: 3,
+    dueDate: "2026-10-30",
+    status: "In progress",
+  },
+  {
+    id: 7,
+    projectId: 2,
+    title: "User acceptance testing",
+    assigneeId: 4,
+    dueDate: "2026-11-07",
+    status: "To do",
+  },
+  {
+    id: 8,
+    projectId: 2,
+    title: "Go-live",
+    assigneeId: 1,
+    dueDate: "2026-11-14",
+    status: "To do",
+  },
 ];
 
 export const getProjectProgress = (projectTasks: Task[]) =>
@@ -116,7 +187,9 @@ export function useProjects() {
   };
 
   const updateTask = (id: number, changes: Partial<Omit<Task, "id">>) =>
-    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, ...changes } : t)));
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, ...changes } : t)),
+    );
 
   return {
     projects,
