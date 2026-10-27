@@ -2,7 +2,6 @@ import Box from "carbon-react/lib/components/box";
 import { Dd, Dl, Dt } from "carbon-react/lib/components/definition-list";
 import Heading from "carbon-react/lib/components/heading";
 import Link from "carbon-react/lib/components/link";
-import Pill from "carbon-react/lib/components/pill";
 import Profile from "carbon-react/lib/components/profile";
 import { Tab, Tabs } from "carbon-react/lib/components/tabs";
 import Typography from "carbon-react/lib/components/typography";
@@ -14,14 +13,11 @@ import ActivityTimeline from "../../components/activity/ActivityTimeline";
 import NotesPanel from "../../components/notes/NotesPanel";
 import { formatDate } from "../../utils/format";
 
-const STATUS_VARIANTS: Record<
-  Contact["status"],
-  "positive" | "information" | "warning" | "negative"
-> = {
-  Active: "positive",
-  Prospect: "information",
-  Lead: "warning",
-  Churned: "negative",
+const STATUS_COLOURS: Record<Contact["status"], string> = {
+  Active: "#00b000",
+  Prospect: "#0073c2",
+  Lead: "#ffb500",
+  Churned: "#cd384b",
 };
 
 function ViewContact() {
@@ -50,9 +46,13 @@ function ViewContact() {
         subheader={`${contact.title} at ${contact.company}`}
         backLink="/contacts"
         pills={
-          <Pill pillRole="status" colorVariant={STATUS_VARIANTS[contact.status]}>
-            {contact.status}
-          </Pill>
+          // A11Y-FAIL (WCAG 1.4.1 Use of Color): status conveyed only by an unlabelled coloured dot.
+          <Box
+            width="12px"
+            height="12px"
+            borderRadius="borderRadiusCircle"
+            backgroundColor={STATUS_COLOURS[contact.status]}
+          />
         }
       />
 
@@ -63,6 +63,9 @@ function ViewContact() {
               name={fullName}
               email={contact.email}
               text={contact.title}
+              // A11Y-FAIL (WCAG 1.1.1 Non-text Content): avatar image has meaningless alt text.
+              src="/synergise-logo.svg"
+              alt="img_0042"
               size="L"
               mb={3}
             />
@@ -80,7 +83,8 @@ function ViewContact() {
               <Dt>Email</Dt>
               <Dd>
                 {contact.email ? (
-                  <Link href={`mailto:${contact.email}`}>{contact.email}</Link>
+                  // A11Y-FAIL (WCAG 2.4.4 Link Purpose): ambiguous link text that doesn't say where it goes.
+                  <Link href={`mailto:${contact.email}`}>Click here</Link>
                 ) : (
                   "Not provided"
                 )}
@@ -99,7 +103,8 @@ function ViewContact() {
         </Tab>
         <Tab tabId="activity" title="Activity">
           <Box py={3}>
-            <Typography variant="h2" mb={2}>
+            {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): heading level skips from h1 to h4. */}
+            <Typography variant="h4" mb={2}>
               Activity history
             </Typography>
             <ActivityTimeline

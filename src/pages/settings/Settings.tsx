@@ -12,13 +12,14 @@ import {
 } from "carbon-react/lib/components/flat-table";
 import Form from "carbon-react/lib/components/form";
 import Heading from "carbon-react/lib/components/heading";
-import Message from "carbon-react/lib/components/message";
+import Icon from "carbon-react/lib/components/icon";
+import IconButton from "carbon-react/lib/components/icon-button";
 import Profile from "carbon-react/lib/components/profile";
 import { Option, Select } from "carbon-react/lib/components/select";
 import { Tab, Tabs } from "carbon-react/lib/components/tabs";
 import Textbox from "carbon-react/lib/components/textbox";
 import Typography from "carbon-react/lib/components/typography";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   PERMISSIONS,
@@ -47,7 +48,7 @@ function MembersTab() {
             </FlatTableRowHeader>
             <FlatTableCell>
               <Select
-                aria-label={`Role for ${member.name}`}
+                // A11Y-FAIL (WCAG 4.1.2 Name, Role, Value): role select has no accessible name.
                 value={member.role}
                 onChange={(e) =>
                   updateMemberRole(member.id, e.target.value as Role)
@@ -73,7 +74,6 @@ function InvitationsTab() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<Role>("Viewer");
   const [error, setError] = useState<string>();
-  const [confirmation, setConfirmation] = useState("");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -82,7 +82,6 @@ function InvitationsTab() {
       setError(result);
       return;
     }
-    setConfirmation(`Invitation sent to ${email.trim()}.`);
     setEmail("");
     setError(undefined);
   };
@@ -93,14 +92,7 @@ function InvitationsTab() {
         <Typography variant="h2" mb={2}>
           Invite a team member
         </Typography>
-        <Message
-          variant="success"
-          open={!!confirmation}
-          onDismiss={() => setConfirmation("")}
-          mb={2}
-        >
-          {confirmation}
-        </Message>
+        {/* A11Y-FAIL (WCAG 4.1.3 Status Messages): success confirmation removed; nothing is announced after sending. */}
         <Form
           onSubmit={handleSubmit}
           saveButton={
@@ -112,7 +104,8 @@ function InvitationsTab() {
           <Textbox
             label="Email address"
             name="email"
-            type="email"
+            // A11Y-FAIL (WCAG 1.3.5 Identify Input Purpose): email field is type=text with autocomplete disabled.
+            type="text"
             autoComplete="off"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -158,20 +151,17 @@ function InvitationsTab() {
                     <Button
                       variantType="tertiary"
                       size="small"
-                      aria-label={`Resend invitation to ${invitation.email}`}
+                      // A11Y-FAIL (WCAG 2.5.3 Label in Name): accessible name doesn't contain the visible label "Resend".
+                      aria-label="Send reminder email"
                       onClick={() => resendInvitation(invitation.id)}
                     >
                       Resend
                     </Button>
-                    <Button
-                      variantType="tertiary"
-                      variant="destructive"
-                      size="small"
-                      aria-label={`Revoke invitation to ${invitation.email}`}
-                      onClick={() => revokeInvitation(invitation.id)}
-                    >
-                      Revoke
-                    </Button>
+                    {/* A11Y-FAIL (WCAG 4.1.2 Name, Role, Value / 1.1.1 Non-text Content): icon-only button with no accessible name. */}
+                    {/* A11Y-FAIL (WCAG 3.3.4 Error Prevention): destructive action runs immediately with no confirmation or undo. */}
+                    <IconButton onClick={() => revokeInvitation(invitation.id)}>
+                      <Icon type="bin" />
+                    </IconButton>
                   </Box>
                 </FlatTableCell>
               </FlatTableRow>
@@ -212,8 +202,8 @@ function PermissionsTab() {
               </FlatTableRowHeader>
               {ROLES.map((role) => (
                 <FlatTableCell key={role} align="center">
+                  {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships / 4.1.2 Name, Role, Value): checkbox has no label linking it to its role and permission. */}
                   <Checkbox
-                    aria-labelledby={`role-${role.replace(/\s/g, "-")} permission-${permission.id}`}
                     checked={rolePermissions[role].includes(permission.id)}
                     onChange={() => togglePermission(role, permission.id)}
                     disabled={role === "Owner"}
@@ -228,10 +218,23 @@ function PermissionsTab() {
   );
 }
 
+function ShortcutListener() {
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "d") window.location.href = "/";
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+  return null;
+}
+
 function Settings() {
   return (
     <>
       <Heading title="Team settings" divider={false} />
+      {/* A11Y-FAIL (WCAG 2.1.4 Character Key Shortcuts): single-key shortcut can't be turned off or remapped. */}
+      <ShortcutListener />
       <Tabs selectedTabId="members">
         <Tab tabId="members" title="Members">
           <Box py={3}>

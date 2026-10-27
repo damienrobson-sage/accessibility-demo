@@ -1,5 +1,4 @@
 import Box from "carbon-react/lib/components/box";
-import Button from "carbon-react/lib/components/button/__next__";
 import Heading from "carbon-react/lib/components/heading";
 import Toast from "carbon-react/lib/components/toast";
 import Typography from "carbon-react/lib/components/typography";
@@ -54,24 +53,24 @@ function Pipeline() {
           subheader="Drag deals between stages, or use each deal's menu to move it."
           divider={false}
         />
-        <Button variantType="primary" onClick={() => setAddDealOpen(true)}>
-          Add deal
-        </Button>
+        {/* A11Y-FAIL (WCAG 2.1.1 Keyboard / 4.1.2 Name, Role, Value): clickable div instead of a button; not focusable, no role. */}
+        <div className={styles["fake-button"]} onClick={() => setAddDealOpen(true)}>
+          + Add deal
+        </div>
       </Box>
 
       <div className={styles.board}>
         {DEAL_STAGES.map((stage) => {
           const stageDeals = deals.filter((d) => d.stage === stage.id);
           const total = stageDeals.reduce((sum, d) => sum + d.value, 0);
-          const headingId = `stage-${stage.id}-heading`;
 
           return (
-            <section
+            // A11Y-FAIL (WCAG 1.3.1 Info and Relationships): columns are unlabelled divs; no region or heading structure.
+            <div
               key={stage.id}
-              aria-labelledby={headingId}
               className={`${styles.column} ${
-                dropTarget === stage.id ? styles["column-drop-target"] : ""
-              }`}
+                stage.id === "won" ? styles["column-won"] : ""
+              } ${dropTarget === stage.id ? styles["column-drop-target"] : ""}`}
               onDragOver={(e) => {
                 e.preventDefault();
                 setDropTarget(stage.id);
@@ -79,7 +78,7 @@ function Pipeline() {
               onDragLeave={() => setDropTarget(null)}
               onDrop={(e) => handleDrop(e, stage.id)}
             >
-              <Typography variant="h2" fontSize="18px" id={headingId} mb={0}>
+              <Typography variant="strong" fontSize="18px" display="block">
                 {stage.label}
               </Typography>
               <Typography color="subtle" mb={2}>
@@ -87,10 +86,12 @@ function Pipeline() {
                 · {formatCurrency(total)}
               </Typography>
 
-              {stageDeals.map((deal) => (
+              {stageDeals.map((deal, index) => (
                 <div
                   key={deal.id}
                   draggable
+                  // A11Y-FAIL (WCAG 2.4.3 Focus Order): positive tabindex values scramble the keyboard focus order.
+                  tabIndex={DEAL_STAGES.length - index}
                   className={`${styles.deal} ${
                     draggedDealId === deal.id ? styles["deal-dragging"] : ""
                   }`}
@@ -112,7 +113,7 @@ function Pipeline() {
                   />
                 </div>
               ))}
-            </section>
+            </div>
           );
         })}
       </div>
@@ -123,7 +124,8 @@ function Pipeline() {
         variant="success"
         open={!!message}
         onDismiss={() => setMessage("")}
-        timeout={5000}
+        // A11Y-FAIL (WCAG 2.2.1 Timing Adjustable / 4.1.3 Status Messages): confirmation vanishes after 1.5s, too fast to read or be announced.
+        timeout={1500}
         disableAutoFocus
       >
         {message}

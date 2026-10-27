@@ -23,7 +23,8 @@ function DealCard({ deal, companyName, ownerName, onMove }: DealCardProps) {
         <Typography variant="h3" fontSize="16px" mb={1}>
           {deal.title}
         </Typography>
-        {/* Keyboard and screen reader alternative to drag and drop */}
+        {/* A11Y-FAIL (WCAG 2.1.1 Keyboard / 2.5.7 Dragging Movements): keyboard "Move to" menu removed; deals can only be moved by dragging. */}
+        {false && (
         <ActionPopover aria-label={`Move ${deal.title}`} rightAlignMenu>
           {DEAL_STAGES.filter((stage) => stage.id !== deal.stage).map(
             (stage) => (
@@ -37,8 +38,10 @@ function DealCard({ deal, companyName, ownerName, onMove }: DealCardProps) {
             ),
           )}
         </ActionPopover>
+        )}
       </Box>
-      <Typography color="subtle" mb={1}>
+      {/* A11Y-FAIL (WCAG 1.4.3 Contrast (Minimum)): company name is light grey on white. */}
+      <Typography color="#b0b0b0" mb={1}>
         {companyName}
       </Typography>
       <Typography variant="strong">{formatCurrency(deal.value)}</Typography>

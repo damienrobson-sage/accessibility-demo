@@ -105,7 +105,8 @@ function ViewProject() {
       <Typography variant="h2" mb={2}>
         Tasks
       </Typography>
-      <FlatTable caption={`Tasks for ${project.name}`} mb={4}>
+      {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): table has no caption, so its purpose isn't conveyed. */}
+      <FlatTable mb={4}>
         <FlatTableHead>
           <FlatTableRow>
             <FlatTableHeader>Task</FlatTableHeader>
@@ -120,7 +121,7 @@ function ViewProject() {
               <FlatTableRowHeader>{task.title}</FlatTableRowHeader>
               <FlatTableCell>
                 <Select
-                  aria-label={`Assignee for ${task.title}`}
+                  // A11Y-FAIL (WCAG 4.1.2 Name, Role, Value): table select has no accessible name.
                   value={task.assigneeId ? String(task.assigneeId) : ""}
                   onChange={(e) =>
                     updateTask(task.id, {
@@ -141,13 +142,15 @@ function ViewProject() {
               <FlatTableCell>{formatDate(task.dueDate)}</FlatTableCell>
               <FlatTableCell>
                 <Select
-                  aria-label={`Status for ${task.title}`}
+                  // A11Y-FAIL (WCAG 4.1.2 Name, Role, Value): table select has no accessible name.
                   value={task.status}
-                  onChange={(e) =>
+                  onChange={(e) => {
                     updateTask(task.id, {
                       status: e.target.value as TaskStatus,
-                    })
-                  }
+                    });
+                    // A11Y-FAIL (WCAG 3.2.2 On Input): choosing "Done" unexpectedly navigates away from the page.
+                    if (e.target.value === "Done") window.location.href = "/projects";
+                  }}
                   size="small"
                 >
                   {TASK_STATUSES.map((status) => (
@@ -181,7 +184,8 @@ function ViewProject() {
             required
           />
           <Select
-            label="Assignee"
+            // A11Y-FAIL (WCAG 3.3.2 Labels or Instructions): visible label removed; only placeholder text remains.
+            placeholder="Assignee"
             name="assigneeId"
             value={assigneeId}
             onChange={(e) => setAssigneeId(e.target.value)}

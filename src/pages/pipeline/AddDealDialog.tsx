@@ -58,14 +58,25 @@ function AddDealDialog({ open, onClose }: AddDealDialogProps) {
       expectedCloseDate: closeDate.raw,
     });
     if (result) {
-      setErrors(result);
+      // A11Y-FAIL (WCAG 3.3.3 Error Suggestion): every error replaced with a generic message that doesn't say how to fix it.
+      setErrors(
+        Object.fromEntries(Object.keys(result).map((key) => [key, "Invalid"])),
+      );
       return;
     }
     handleClose();
   };
 
   return (
-    <Dialog open={open} onCancel={handleClose} title="Add deal" size="small">
+    // A11Y-FAIL (WCAG 2.4.3 Focus Order / 2.1.2 No Keyboard Trap): focus isn't contained or moved into the modal dialog.
+    <Dialog
+      open={open}
+      onCancel={handleClose}
+      title="Add deal"
+      size="small"
+      disableFocusTrap
+      disableAutoFocus
+    >
       <Form
         onSubmit={handleSubmit}
         leftSideButtons={
@@ -80,7 +91,8 @@ function AddDealDialog({ open, onClose }: AddDealDialogProps) {
         }
       >
         <Textbox
-          label="Deal name"
+          // A11Y-FAIL (WCAG 3.3.2 Labels or Instructions / 1.3.1 Info and Relationships): placeholder used instead of a label.
+          placeholder="Deal name"
           name="title"
           value={values.title ?? ""}
           onChange={handleChange}
@@ -135,7 +147,8 @@ function AddDealDialog({ open, onClose }: AddDealDialogProps) {
           ))}
         </Select>
         <DateInput
-          label="Expected close date"
+          // A11Y-FAIL (WCAG 2.5.3 Label in Name / 3.3.2 Labels or Instructions): vague label that doesn't match its purpose, and no date format hint.
+          label="When?"
           name="expectedCloseDate"
           value={closeDate.formatted}
           onChange={handleDateChange}

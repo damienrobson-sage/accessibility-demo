@@ -29,24 +29,30 @@ function Projects() {
           <Link href="/pipeline">sales pipeline</Link> to start one.
         </Typography>
       ) : (
-        <ul className={styles["project-list"]} aria-label="Projects">
+        // A11Y-FAIL (WCAG 1.3.1 Info and Relationships): list semantics stripped with role="presentation".
+        <ul className={styles["project-list"]} role="presentation">
           {projects.map((project) => {
             const tasks = getTasksForProject(project.id);
             const openTasks = tasks.filter((t) => t.status !== "Done").length;
 
             return (
-              <li key={project.id}>
-                <Card spacing="medium" height="100%">
+              <li key={project.id} role="presentation">
+                {/* A11Y-FAIL (WCAG 2.1.1 Keyboard): whole card clickable by mouse only; the project name is no longer a link. */}
+                <Card
+                  spacing="medium"
+                  height="100%"
+                  onClick={() => (window.location.href = `/projects/${project.id}`)}
+                >
                   <Typography variant="h2" fontSize="18px" mb={1}>
-                    <Link href={`/projects/${project.id}`}>{project.name}</Link>
+                    {project.name}
                   </Typography>
                   <Typography color="subtle" mb={2}>
                     {getCompany(project.companyId)?.name} · Owner{" "}
                     {getMember(project.ownerId)?.name ?? "Unassigned"}
                   </Typography>
+                  {/* A11Y-FAIL (WCAG 1.1.1 Non-text Content / 4.1.2 Name, Role, Value): progress bar has no label or description. */}
                   <ProgressTracker
                     progress={getProjectProgress(tasks)}
-                    description="Tasks complete"
                     length="100%"
                   />
                   <Typography mt={2}>

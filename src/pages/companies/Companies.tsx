@@ -8,7 +8,6 @@ import {
   FlatTableRowHeader,
 } from "carbon-react/lib/components/flat-table";
 import Heading from "carbon-react/lib/components/heading";
-import Link from "carbon-react/lib/components/link";
 
 import { useCompanies } from "../../_data/companies";
 import { useContacts } from "../../_data/contacts";
@@ -27,14 +26,16 @@ function Companies() {
         subheader={`${companies.length} companies`}
         divider={false}
       />
-      <FlatTable caption="Companies" isZebra>
+      {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): table has no caption or accessible name. */}
+      <FlatTable isZebra>
         <FlatTableHead>
           <FlatTableRow>
             <FlatTableHeader>Name</FlatTableHeader>
             <FlatTableHeader>Industry</FlatTableHeader>
             <FlatTableHeader>City</FlatTableHeader>
-            <FlatTableHeader align="right">Contacts</FlatTableHeader>
-            <FlatTableHeader align="right">Open pipeline</FlatTableHeader>
+            {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): numeric column headers are empty; meaning is only implied visually. */}
+            <FlatTableHeader align="right">#</FlatTableHeader>
+            <FlatTableHeader align="right">£</FlatTableHeader>
           </FlatTableRow>
         </FlatTableHead>
         <FlatTableBody>
@@ -47,10 +48,12 @@ function Companies() {
               .reduce((sum, d) => sum + d.value, 0);
 
             return (
-              <FlatTableRow key={company.id}>
-                <FlatTableRowHeader>
-                  <Link href={`/companies/${company.id}`}>{company.name}</Link>
-                </FlatTableRowHeader>
+              // A11Y-FAIL (WCAG 2.1.1 Keyboard): rows navigate on mouse click only; the row has no link or keyboard handler.
+              <FlatTableRow
+                key={company.id}
+                onClick={() => (window.location.href = `/companies/${company.id}`)}
+              >
+                <FlatTableRowHeader>{company.name}</FlatTableRowHeader>
                 <FlatTableCell>{company.industry}</FlatTableCell>
                 <FlatTableCell>{company.city ?? "—"}</FlatTableCell>
                 <FlatTableCell align="right">{contactCount}</FlatTableCell>

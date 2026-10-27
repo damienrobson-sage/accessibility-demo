@@ -4,3 +4,10 @@ body {
   height: 100vh;
   overflow: hidden;
 }
+
+/* A11Y-FAIL (WCAG 2.4.7 Focus Visible): focus indicators removed globally. */
+*:focus,
+*:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}

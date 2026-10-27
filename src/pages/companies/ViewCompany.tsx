@@ -11,7 +11,6 @@ import {
 } from "carbon-react/lib/components/flat-table";
 import Heading from "carbon-react/lib/components/heading";
 import Link from "carbon-react/lib/components/link";
-import Pill from "carbon-react/lib/components/pill";
 import { Tab, Tabs } from "carbon-react/lib/components/tabs";
 import Typography from "carbon-react/lib/components/typography";
 import { useParams } from "react-router-dom";
@@ -60,8 +59,9 @@ function ViewCompany() {
               <Dt>Website</Dt>
               <Dd>
                 {company.website ? (
+                  // A11Y-FAIL (WCAG 3.2.5 Change on Request / G201): opens a new window with no warning.
                   <Link href={company.website} target="_blank" rel="noopener noreferrer">
-                    {company.website}
+                    Website
                   </Link>
                 ) : (
                   "Not provided"
@@ -75,7 +75,8 @@ function ViewCompany() {
               <Dd>{company.employees?.toLocaleString("en-GB") ?? "Unknown"}</Dd>
             </Dl>
 
-            <Typography variant="h2" mb={2}>
+            {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): visual heading not marked up as a heading. */}
+            <Typography variant="strong" fontSize="24px" display="block" mb={2}>
               Contacts
             </Typography>
             {companyContacts.length === 0 ? (
@@ -93,9 +94,9 @@ function ViewCompany() {
                   {companyContacts.map((contact) => (
                     <FlatTableRow key={contact.id}>
                       <FlatTableRowHeader>
-                        <Link href={`/contacts/${contact.id}`}>
-                          {contact.firstName} {contact.lastName}
-                        </Link>
+                        {/* A11Y-FAIL (WCAG 2.4.4 Link Purpose): every row has an identical "More" link. */}
+                        {contact.firstName} {contact.lastName}{" "}
+                        <Link href={`/contacts/${contact.id}`}>More</Link>
                       </FlatTableRowHeader>
                       <FlatTableCell>{contact.title}</FlatTableCell>
                       <FlatTableCell>{contact.email ?? "—"}</FlatTableCell>
@@ -125,9 +126,10 @@ function ViewCompany() {
                     <FlatTableRow key={deal.id}>
                       <FlatTableRowHeader>{deal.title}</FlatTableRowHeader>
                       <FlatTableCell>
-                        <Pill pillRole="status" colorVariant="neutral">
+                        {/* A11Y-FAIL (WCAG 1.4.3 Contrast (Minimum)): stage text is pale grey on white. */}
+                        <Typography color="#c8c8c8" m={0}>
                           {getStage(deal.stage).label}
-                        </Pill>
+                        </Typography>
                       </FlatTableCell>
                       <FlatTableCell>
                         {formatDate(deal.expectedCloseDate)}

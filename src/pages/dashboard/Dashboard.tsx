@@ -10,7 +10,6 @@ import {
 } from "carbon-react/lib/components/flat-table";
 import Heading from "carbon-react/lib/components/heading";
 import Link from "carbon-react/lib/components/link";
-import Pill from "carbon-react/lib/components/pill";
 import ProgressTracker from "carbon-react/lib/components/progress-tracker";
 import { Tile } from "carbon-react/lib/components/tile";
 import Typography from "carbon-react/lib/components/typography";
@@ -59,9 +58,12 @@ function Dashboard() {
   return (
     <>
       <Heading title="Dashboard" divider={false} />
+      {/* A11Y-FAIL (WCAG 3.1.2 Language of Parts): French text with no lang="fr" attribute. */}
+      <Typography mb={3}>Bon retour ! Voici un aperçu de votre activité.</Typography>
 
       <Box as="section" aria-labelledby="revenue-heading" mb={5}>
-        <Typography variant="h2" id="revenue-heading" mb={2}>
+        {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): heading level skips from h1 to h3. */}
+        <Typography variant="h3" id="revenue-heading" mb={2}>
           Revenue
         </Typography>
         <Box
@@ -73,7 +75,8 @@ function Dashboard() {
         >
           {kpis.map((kpi) => (
             <Tile key={kpi.label} orientation="vertical">
-              <Typography as="dt" color="subtle" mb={1}>
+              {/* A11Y-FAIL (WCAG 1.4.3 Contrast (Minimum)): KPI labels are very light grey on white. */}
+              <Typography as="dt" color="#cfcfcf" mb={1}>
                 {kpi.label}
               </Typography>
               <Typography as="dd" variant="h3" fontSize="24px" m={0}>
@@ -110,10 +113,10 @@ function Dashboard() {
                     {count} of {member.capacity}
                   </FlatTableCell>
                   <FlatTableCell>
+                    {/* A11Y-FAIL (WCAG 4.1.2 Name, Role, Value): progress bar has no accessible name. */}
                     <ProgressTracker
                       progress={Math.min(usage, 100)}
                       error={usage > 100}
-                      aria-label={`${member.name} capacity used`}
                       length="200px"
                     />
                   </FlatTableCell>
@@ -155,28 +158,25 @@ function Dashboard() {
                     <FlatTableRowHeader>{task.title}</FlatTableRowHeader>
                     <FlatTableCell>
                       {project ? (
-                        <Link href={`/projects/${project.id}`}>
-                          {project.name}
-                        </Link>
+                        // A11Y-FAIL (WCAG 2.4.4 Link Purpose / 2.5.8 Target Size): tiny, ambiguous "here" link.
+                        <Typography variant="small" fontSize="10px" m={0}>
+                          {project.name} – see <Link href={`/projects/${project.id}`}>here</Link>
+                        </Typography>
                       ) : (
                         "—"
                       )}
                     </FlatTableCell>
                     <FlatTableCell>{formatDate(task.dueDate)}</FlatTableCell>
                     <FlatTableCell>
-                      {overdue ? (
-                        <Pill pillRole="status" colorVariant="negative">
-                          Overdue
-                        </Pill>
-                      ) : dueToday ? (
-                        <Pill pillRole="status" colorVariant="warning">
-                          Due today
-                        </Pill>
-                      ) : (
-                        <Pill pillRole="status" colorVariant="neutral">
-                          {task.status}
-                        </Pill>
-                      )}
+                      {/* A11Y-FAIL (WCAG 1.4.1 Use of Color): overdue / due today / upcoming shown only by dot colour. */}
+                      <Box
+                        width="10px"
+                        height="10px"
+                        borderRadius="borderRadiusCircle"
+                        backgroundColor={
+                          overdue ? "#cd384b" : dueToday ? "#ffb500" : "#00b000"
+                        }
+                      />
                     </FlatTableCell>
                   </FlatTableRow>
                 );

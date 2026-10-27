@@ -13,7 +13,8 @@ function Navbar() {
           <Image
             src="/synergise-logo.svg"
             height={40}
-            alt="Synergise logo"
+            // A11Y-FAIL (WCAG 1.1.1 Non-text Content): alt text is a filename, not a meaningful description.
+            alt="synergise-logo.svg"
             marginLeft={"32px"}
           />
           {BRAND_NAME}

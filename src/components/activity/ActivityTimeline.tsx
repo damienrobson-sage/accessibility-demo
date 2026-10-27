@@ -3,7 +3,6 @@ import {
   FlatTableBody,
   FlatTableCell,
   FlatTableHead,
-  FlatTableHeader,
   FlatTableRow,
 } from "carbon-react/lib/components/flat-table";
 import Pill from "carbon-react/lib/components/pill";
@@ -32,12 +31,16 @@ function ActivityTimeline({
   }
 
   return (
-    <FlatTable caption={caption} colorTheme="transparent-white">
+    // A11Y-FAIL (WCAG 1.3.1 Info and Relationships / 4.1.2 Name, Role, Value): the whole table is hidden from assistive technology.
+    <div aria-hidden="true">
+    {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): caption removed, so the table has no accessible name. */}
+    <FlatTable colorTheme="transparent-white" title={caption}>
       <FlatTableHead>
         <FlatTableRow>
-          <FlatTableHeader>Date</FlatTableHeader>
-          <FlatTableHeader>Type</FlatTableHeader>
-          <FlatTableHeader>Summary</FlatTableHeader>
+          {/* A11Y-FAIL (WCAG 1.3.1 Info and Relationships): column headers marked up as data cells. */}
+          <FlatTableCell>Date</FlatTableCell>
+          <FlatTableCell>Type</FlatTableCell>
+          <FlatTableCell>Summary</FlatTableCell>
         </FlatTableRow>
       </FlatTableHead>
       <FlatTableBody>
@@ -54,6 +57,7 @@ function ActivityTimeline({
         ))}
       </FlatTableBody>
     </FlatTable>
+    </div>
   );
 }
 

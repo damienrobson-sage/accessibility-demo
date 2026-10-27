@@ -85,12 +85,16 @@ function AddContact() {
         <Textbox
           label="Email"
           name="email"
+          // A11Y-FAIL (WCAG 1.3.5 Identify Input Purpose): autocomplete disabled on a personal-data field.
+          autoComplete="off"
           value={formValues.email || ""}
           onChange={handleChange}
         />
         <Textbox
+          // A11Y-FAIL (WCAG 3.3.2 Labels or Instructions): no format guidance for the expected phone number format.
           label="Phone"
           name="phone"
+          autoComplete="off"
           value={formValues.phone || ""}
           onChange={handleChange}
         />
