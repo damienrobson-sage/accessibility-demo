@@ -1,0 +1,29 @@
+.board {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  align-items: flex-start;
+}
+
+.column {
+  flex: 0 0 280px;
+  min-height: 320px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px dashed transparent;
+  background: var(--colorsUtilityMajor025, #f2f5f6);
+}
+
+.column-drop-target {
+  border-color: var(--colorsUtilityMajor300, #668592);
+}
+
+.deal {
+  margin-bottom: 12px;
+  cursor: grab;
+}
+
+.deal-dragging {
+  opacity: 0.5;
+}
