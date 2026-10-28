@@ -1,0 +1,7 @@
+.container {
+  height: 100%;
+}
+
+.collapsed [data-component="icon"] {
+  margin-right: 0;
+}

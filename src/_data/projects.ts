@@ -23,7 +23,6 @@ export interface Task {
   status: TaskStatus;
 }
 
-/** Tasks created automatically when a deal is won, offset in days from the start date. */
 const KICKOFF_TASKS = [
   { title: "Internal handover from sales", offset: 2 },
   { title: "Kick-off meeting with customer", offset: 7 },
@@ -139,7 +138,6 @@ export function useProjects() {
   const getTasksForProject = (projectId: number) =>
     tasks.filter((t) => t.projectId === projectId);
 
-  /** Idempotent: a deal only ever produces one project. */
   const createProjectFromDeal = (deal: Deal, companyName: string) => {
     if (projects.some((p) => p.dealId === deal.id)) return;
 

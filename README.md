@@ -5,6 +5,22 @@ A deliberately inaccessible CRM ("Synergise") built with React, Vite and
 
 Run it with `npm install && npm run dev`.
 
+## Responsive navigation
+
+[LeftNav](src/components/layout/left-nav/LeftNav.tsx) shows a 320px-wide menu at
+viewport widths of 768px and above, and a 64px-wide icon-only menu below 768px.
+
+The reusable [useMediaQuery](src/hooks/useMediaQuery.ts) hook accepts a CSS
+media query and returns whether it currently matches:
+
+```tsx
+const isExpanded = useMediaQuery("(min-width: 768px)");
+```
+
+It updates when the query's match changes, resubscribes when the query changes,
+and removes its listener on unmount. During server rendering and initial
+hydration it returns `false`.
+
 ## Accessibility failures to find
 
 Every intentional failure is marked in the source with an `A11Y-FAIL (x.x.x …)`
@@ -22,6 +38,7 @@ comment — search for `A11Y-FAIL` to locate them.
 | [Layout.module.css](src/components/layout/Layout.module.css) | 1.4.10 Reflow                                      | AA    | Fixed `min-width: 1100px` forces horizontal scrolling at 320 CSS px.    |
 | [Navbar.tsx](src/components/layout/navbar/Navbar.tsx)        | 1.1.1 Non-text Content                             | A     | Logo alt text is a filename.                                            |
 | [Navbar.tsx](src/components/layout/navbar/Navbar.tsx)        | 4.1.2 Name, Role, Value / 2.4.4 Link Purpose       | A     | Help, profile and settings links are icon-only with no accessible name. |
+| [LeftNav.tsx](src/components/layout/left-nav/LeftNav.tsx)    | 1.3.1 Info and Relationships                       | A     | Vertical menu items have no accessible name                             |
 
 ### Shared components
 

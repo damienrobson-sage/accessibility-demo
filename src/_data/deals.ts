@@ -151,7 +151,6 @@ export function useDeals() {
     return null;
   };
 
-  /** Moves a deal between stages. Winning a deal kicks off a delivery project. */
   const moveDeal = (id: number, stage: DealStage) => {
     const deal = deals.find((d) => d.id === id);
     if (!deal || deal.stage === stage) return deal;

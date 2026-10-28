@@ -23,7 +23,6 @@ export interface TeamMember {
   name: string;
   email: string;
   role: Role;
-  /** Maximum number of open tasks before someone is considered at capacity. */
   capacity: number;
 }
 
