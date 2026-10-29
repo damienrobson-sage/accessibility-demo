@@ -38,7 +38,7 @@ const SecurityCard = () => {
         <Box>
           <Typography>
             For security purposes, connecting your bank is currently locked.
-            Click the blue square to unlock it.
+            Click the blue square to unlock this functionality.
           </Typography>
           <div className={styles.container}>
             <div

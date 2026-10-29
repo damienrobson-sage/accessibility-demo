@@ -249,7 +249,7 @@ function Settings() {
       <Heading title="Team settings" divider={false} />
       {/* A11Y-FAIL (2.1.4 Character Key Shortcuts): single-key shortcut can't be turned off or remapped. */}
       <ShortcutListener />
-      <Tabs selectedTabId="general" onTabChange={() => chime()}>
+      <Tabs selectedTabId="members" onTabChange={() => chime()}>
         <Tab tabId="members" title="Members">
           <Box py={3}>
             <MembersTab />
