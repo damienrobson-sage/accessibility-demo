@@ -1,16 +1,16 @@
 import Button from "carbon-react/lib/components/button/__next__";
 import Form from "carbon-react/lib/components/form";
 import { Select, Option } from "carbon-react/lib/components/select";
+import Sidebar from "carbon-react/lib/components/sidebar";
 import Textbox from "carbon-react/lib/components/textbox";
 import Typography from "carbon-react/lib/components/typography";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 import { useContacts, type Contact } from "../../_data/contacts";
 
-function AddContact() {
+function AddContactForm({ closeModal }: { closeModal: () => void }) {
   const { addContact } = useContacts();
-  const navigate = useNavigate();
+
   const [formErrors, setFormErrors] = useState<
     Partial<Record<keyof Contact, string>>
   >({});
@@ -29,7 +29,7 @@ function AddContact() {
       setFormErrors(errors);
       return;
     }
-    navigate(-1);
+    closeModal();
   };
 
   return (
@@ -38,7 +38,7 @@ function AddContact() {
 
       <Form
         leftSideButtons={
-          <Button buttonType="secondary" onClick={() => navigate(-1)}>
+          <Button buttonType="secondary" onClick={() => closeModal()}>
             Cancel
           </Button>
         }
@@ -115,6 +115,23 @@ function AddContact() {
           <Option value="Churned">Churned</Option>
         </Select>
       </Form>
+    </>
+  );
+}
+
+function AddContact() {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+
+  const openModal = () => setIsOpen(true);
+  const closeModal = () => setIsOpen(false);
+
+  return (
+    <>
+      <Button onClick={openModal}>Add Contact</Button>
+
+      <Sidebar aria-label="sidebar" open={isOpen} onCancel={closeModal}>
+        <AddContactForm closeModal={closeModal} />
+      </Sidebar>
     </>
   );
 }
