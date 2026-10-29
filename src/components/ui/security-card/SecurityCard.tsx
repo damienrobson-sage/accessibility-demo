@@ -2,7 +2,8 @@ import Box from "carbon-react/lib/components/box";
 import Card from "carbon-react/lib/components/card";
 import Icon from "carbon-react/lib/components/icon";
 import Typography from "carbon-react/lib/components/typography";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import useSound from "use-sound";
 
 import { useToast } from "../../../context/ToastContext";
 import styles from "./SecurityCard.module.css";
@@ -10,6 +11,18 @@ import styles from "./SecurityCard.module.css";
 const SecurityCard = () => {
   const [state, setState] = useState<"locked" | "unlocked">("locked");
   const toast = useToast();
+
+  const [lock] = useSound("/sounds/lock.mp3", {
+    volume: 0.25,
+  });
+  const [unlock] = useSound("/sounds/unlock.mp3", {
+    volume: 0.25,
+  });
+
+  useEffect(() => {
+    if (state === "locked") lock();
+    if (state === "unlocked") unlock();
+  }, [state, lock, unlock]);
 
   return (
     <Card roundness="moderate" spacing="medium">

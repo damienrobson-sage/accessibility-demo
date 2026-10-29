@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import useSound from "use-sound";
+
 import styles from "./Toasts.module.css";
 
 export const ToastContainer = ({
@@ -29,6 +31,17 @@ const ToastItem = ({
   onClose: () => void;
 }) => {
   const { message, type, duration } = toast;
+  const [success] = useSound("/sounds/success.mp3", {
+    volume: 0.25,
+  });
+  const [error] = useSound("/sounds/error.mp3", {
+    volume: 0.25,
+  });
+
+  useEffect(() => {
+    if (type === "success") success();
+    if (type === "error") error();
+  }, [type, success, error]);
 
   useEffect(() => {
     if (!duration) return;
