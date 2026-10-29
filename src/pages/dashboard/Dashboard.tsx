@@ -8,7 +8,6 @@ import {
   FlatTableRow,
   FlatTableRowHeader,
 } from "carbon-react/lib/components/flat-table";
-import Heading from "carbon-react/lib/components/heading";
 import Link from "carbon-react/lib/components/link";
 import ProgressTracker from "carbon-react/lib/components/progress-tracker";
 import { Tile } from "carbon-react/lib/components/tile";
@@ -19,6 +18,8 @@ import { useProjects } from "../../_data/projects";
 import { addDays, todayIso } from "../../_data/storage";
 import { useTeam } from "../../_data/team";
 import { formatCurrency, formatDate } from "../../utils/format";
+import { DealPipelineChart } from "../../components/ui/charts/BarChart";
+import Header from "../../components/ui/header/Header";
 
 const DEADLINE_WINDOW_DAYS = 30;
 
@@ -60,11 +61,11 @@ function Dashboard() {
 
   return (
     <>
-      <Heading title="Dashboard" divider={false} />
-      {/* A11Y-FAIL (3.1.2 Language of Parts): French text with no lang="fr" attribute. */}
-      <Typography mb={3}>
-        Bon retour ! Voici un aperçu de votre activité.
-      </Typography>
+      <Header
+        title="Dashboard"
+        // A11Y-FAIL (3.1.2 Language of Parts): French text with no lang="fr" attribute.
+        subtitle="Bon retour ! Voici un aperçu de votre activité."
+      />
 
       <Box as="section" aria-labelledby="revenue-heading" mb={5}>
         {/* A11Y-FAIL (1.3.1 Info and Relationships): heading level skips from h1 to h3. */}
@@ -190,6 +191,13 @@ function Dashboard() {
             </FlatTableBody>
           </FlatTable>
         )}
+      </Box>
+
+      <Box as="section" aria-labelledby="deal-pipeline-heading" my={5}>
+        <Typography variant="h3" id="deal-pipeline-heading">
+          Deal Pipeline
+        </Typography>
+        <DealPipelineChart />
       </Box>
     </>
   );
