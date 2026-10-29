@@ -34,8 +34,6 @@
 .deal {
   margin-bottom: 12px;
   cursor: grab;
-  /* A11Y-FAIL (1.4.12 Text Spacing / 1.4.4 Resize Text): fixed height clips content when text is enlarged or spaced. */
-  height: 150px;
   overflow: hidden;
 }
 

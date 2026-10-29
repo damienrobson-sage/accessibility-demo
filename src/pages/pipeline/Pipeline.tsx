@@ -17,6 +17,8 @@ import AddDealDialog from "./AddDealDialog";
 import DealCard from "./DealCard";
 
 import styles from "./Pipeline.module.css";
+import Tooltip from "../../components/ui/tooltip/Tooltip";
+import Icon from "carbon-react/lib/components/icon";
 
 function Pipeline() {
   const { deals, moveDeal } = useDeals();
@@ -81,9 +83,15 @@ function Pipeline() {
               onDragLeave={() => setDropTarget(null)}
               onDrop={(e) => handleDrop(e, stage.id)}
             >
-              <Typography variant="strong" fontSize="18px" display="block">
-                {stage.label}
-              </Typography>
+              <div style={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="strong" fontSize="18px" display="block">
+                  {stage.label}
+                </Typography>
+                <Tooltip
+                  text={<Icon type="info" color="info" size="small" />}
+                  tooltipContent={stage.description}
+                />
+              </div>
               <Typography color="subtle" mb={2}>
                 {stageDeals.length} {stageDeals.length === 1 ? "deal" : "deals"}{" "}
                 · {formatCurrency(total)}

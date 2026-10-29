@@ -4,12 +4,37 @@ import { useProjects } from "./projects";
 import { nextId, todayIso, usePersistentState } from "./storage";
 
 export const DEAL_STAGES = [
-  { id: "lead", label: "Lead", probability: 0.1 },
-  { id: "qualified", label: "Qualified", probability: 0.3 },
-  { id: "proposal", label: "Proposal", probability: 0.5 },
-  { id: "negotiation", label: "Negotiation", probability: 0.8 },
-  { id: "won", label: "Won", probability: 1 },
-  { id: "lost", label: "Lost", probability: 0 },
+  {
+    id: "lead",
+    label: "Lead",
+    probability: 0.1,
+    description: "Initial contact with the lead",
+  },
+  {
+    id: "qualified",
+    label: "Qualified",
+    probability: 0.3,
+    description: "Lead has been qualified",
+  },
+  {
+    id: "proposal",
+    label: "Proposal",
+    probability: 0.5,
+    description: "Proposal has been sent",
+  },
+  {
+    id: "negotiation",
+    label: "Negotiation",
+    probability: 0.8,
+    description: "Negotiation in progress",
+  },
+  {
+    id: "won",
+    label: "Won",
+    probability: 1,
+    description: "Deal successfully closed",
+  },
+  { id: "lost", label: "Lost", probability: 0, description: "Deal lost" },
 ] as const;
 export type DealStage = (typeof DEAL_STAGES)[number]["id"];
 
