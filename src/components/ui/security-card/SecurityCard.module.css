@@ -1,0 +1,35 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 10vh;
+  gap: 40px;
+  background-color: #f7f9fa;
+  margin: 0;
+}
+
+.circle {
+  width: 50px;
+  height: 50px;
+  background-color: red;
+  border-radius: 50%;
+}
+
+.square {
+  width: 50px;
+  height: 50px;
+  background-color: blue;
+}
+
+.triangle {
+  width: 50px;
+  height: 50px;
+  background-color: yellow;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.circle:focus-visible,
+.square:focus-visible,
+.triangle:focus-visible {
+  outline: 2px solid #000 !important;
+}

@@ -23,6 +23,7 @@ import { useEffect, useState } from "react";
 
 import { PERMISSIONS, ROLES, useTeam, type Role } from "../../_data/team";
 import { formatDate } from "../../utils/format";
+import SecurityCard from "../../components/ui/security-card/SecurityCard";
 
 function MembersTab() {
   const { members, updateMemberRole } = useTeam();
@@ -226,13 +227,25 @@ function ShortcutListener() {
   return null;
 }
 
+function GeneralTab() {
+  return (
+    <>
+      <Typography mb={2}>General settings for your team.</Typography>
+
+      <Typography variant="h2">Bank Connections</Typography>
+
+      <SecurityCard />
+    </>
+  );
+}
+
 function Settings() {
   return (
     <>
       <Heading title="Team settings" divider={false} />
       {/* A11Y-FAIL (2.1.4 Character Key Shortcuts): single-key shortcut can't be turned off or remapped. */}
       <ShortcutListener />
-      <Tabs selectedTabId="members">
+      <Tabs selectedTabId="general">
         <Tab tabId="members" title="Members">
           <Box py={3}>
             <MembersTab />
@@ -246,6 +259,11 @@ function Settings() {
         <Tab tabId="permissions" title="Permissions">
           <Box py={3}>
             <PermissionsTab />
+          </Box>
+        </Tab>
+        <Tab tabId="general" title="General">
+          <Box py={3}>
+            <GeneralTab />
           </Box>
         </Tab>
       </Tabs>
