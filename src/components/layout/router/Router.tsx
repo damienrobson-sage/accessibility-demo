@@ -1,5 +1,4 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import AddContact from "../../../pages/contacts/AddContact";
 
 import Dashboard from "../../../pages/dashboard/Dashboard";
 import Contacts from "../../../pages/contacts/Contacts";
@@ -17,7 +16,6 @@ function Router() {
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="/contacts" element={<Contacts />} />
-        <Route path="/contacts/add" element={<AddContact />} />
         <Route path="/contacts/:id" element={<ViewContact />} />
         <Route path="/companies" element={<Companies />} />
         <Route path="/companies/:id" element={<ViewCompany />} />
