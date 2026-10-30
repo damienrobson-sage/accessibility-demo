@@ -20,7 +20,6 @@ import { Tab, Tabs } from "carbon-react/lib/components/tabs";
 import Textbox from "carbon-react/lib/components/textbox";
 import Typography from "carbon-react/lib/components/typography";
 import { useEffect, useState } from "react";
-import useSound from "use-sound";
 
 import { PERMISSIONS, ROLES, useTeam, type Role } from "../../_data/team";
 import { formatDate } from "../../utils/format";
@@ -241,15 +240,12 @@ function GeneralTab() {
 }
 
 function Settings() {
-  const [chime] = useSound("/sounds/chime.mp3", {
-    volume: 0.25,
-  });
   return (
     <>
       <Heading title="Team settings" divider={false} />
       {/* A11Y-FAIL (2.1.4 Character Key Shortcuts): single-key shortcut can't be turned off or remapped. */}
       <ShortcutListener />
-      <Tabs selectedTabId="members" onTabChange={() => chime()}>
+      <Tabs selectedTabId="members">
         <Tab tabId="members" title="Members">
           <Box py={3}>
             <MembersTab />
