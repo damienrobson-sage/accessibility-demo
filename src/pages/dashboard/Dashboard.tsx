@@ -67,6 +67,8 @@ function Dashboard() {
         subtitle="Bon retour ! Voici un aperçu de votre activité."
       />
 
+      <div aria-label={"Open tasks per team member"}></div>
+
       <Box as="section" aria-labelledby="revenue-heading" mb={5}>
         {/* A11Y-FAIL (1.3.1 Info and Relationships): heading level skips from h1 to h3. */}
         <Typography variant="h3" id="revenue-heading" mb={2}>
