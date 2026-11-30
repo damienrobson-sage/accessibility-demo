@@ -11,7 +11,7 @@ const configureCustomRules = () => {
   axe.configure({
     checks: [
       {
-        id: "table-has-caption-evaluate",
+        id: "org-check-table-has-caption-evaluate",
         evaluate: (node: Element) =>
           (node as HTMLTableElement).caption !== null &&
           node.querySelector(":scope > caption") !== null,
@@ -24,7 +24,7 @@ const configureCustomRules = () => {
         },
       },
       {
-        id: "div-has-role-evaluate",
+        id: "org-check-div-has-role-evaluate",
         evaluate: (node: Element) =>
           node.tagName.toLowerCase() === "div" &&
           node.getAttribute("aria-label") !== null &&
@@ -40,11 +40,11 @@ const configureCustomRules = () => {
     ],
     rules: [
       {
-        id: "div-has-role",
+        id: "org-rule-div-has-role",
         selector: "div[aria-label]:not([role])",
         impact: "serious",
-        tags: ["best-practice", "a11y-policy"],
-        any: ["div-has-role-evaluate"],
+        tags: ["best-practice", "org-a11y-policy"],
+        any: ["org-check-div-has-role-evaluate"],
         all: [],
         none: [],
         metadata: {
@@ -54,11 +54,11 @@ const configureCustomRules = () => {
         },
       },
       {
-        id: "table-has-caption",
+        id: "org-rule-table-has-caption",
         selector: "table",
         impact: "serious",
-        tags: ["best-practice", "a11y-policy"],
-        any: ["table-has-caption-evaluate"],
+        tags: ["best-practice", "org-a11y-policy"],
+        any: ["org-check-table-has-caption-evaluate"],
         all: [],
         none: [],
         metadata: {
@@ -92,7 +92,7 @@ export async function scanForAccessibilityIssues(
       "wcag21a",
       "wcag21aa",
       "best-practice",
-      "a11y-policy", // Accessibility team policy rules
+      "org-a11y-policy", // Policy rules from the accessibility team
     ])
     .analyze();
 }

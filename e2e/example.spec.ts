@@ -9,10 +9,10 @@ test.describe("homepage", () => {
     const accessibilityScanResults = await scanForAccessibilityIssues(page);
 
     const customViolations = accessibilityScanResults.violations.filter(
-      (violation) => violation.tags.includes("a11y-policy"),
+      (violation) => violation.tags.includes("org-a11y-policy"),
     );
     const standardViolations = accessibilityScanResults.violations.filter(
-      (violation) => !violation.tags.includes("a11y-policy"),
+      (violation) => !violation.tags.includes("org-a11y-policy"),
     );
 
     await testInfo.attach("Standard axe-rule violations", {
