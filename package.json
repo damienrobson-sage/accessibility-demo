@@ -7,14 +7,17 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@nivo/bar": "^0.99.0",
     "@nivo/core": "^0.99.0",
     "@sage/design-tokens": "^4.35.0",
     "@sage/design-tokens-fusion": "npm:@sage/design-tokens@^17.7.0",
-    "carbon-react": "^161.19.4",
+    "carbon-react": "^164.1.0",
+    "playwright": "^1.65.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.4",
@@ -22,7 +25,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^24.13.3",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.4",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
