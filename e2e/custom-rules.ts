@@ -1,8 +1,8 @@
 import axe from "axe-core";
 
 export const ORG_A11Y_POLICY_TAG = "org-a11y-policy";
-const orgCheckPrefix = "org-check-";
-const orgRulePrefix = "org-rule-";
+export const orgCheckPrefix = "org-check-";
+export const orgRulePrefix = "org-rule-";
 
 const CUSTOM_CHECKS: axe.Check[] = [
   {

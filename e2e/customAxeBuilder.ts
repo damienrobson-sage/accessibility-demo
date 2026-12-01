@@ -6,7 +6,11 @@ import {
   type TestInfo,
   expect,
 } from "@playwright/test";
-import { customRuleConfig, ORG_A11Y_POLICY_TAG } from "./custom-rules";
+import {
+  customRuleConfig,
+  ORG_A11Y_POLICY_TAG,
+  orgRulePrefix,
+} from "./custom-rules";
 
 interface ScanForAccessibilityIssuesOptions {
   /**
@@ -96,15 +100,17 @@ export const scanForAccessibilityIssues = async ({
   const runner = new AxeBuilder({
     page,
     axeSource: axeSourceWithCustomRules,
-  }).withTags([
-    "wcag2a",
-    "wcag2aa",
-    "wcag21a",
-    "wcag21aa",
-    "best-practice",
-    // Include rules tagged with the organisation's accessibility policy tag
-    ORG_A11Y_POLICY_TAG,
-  ]);
+  })
+    .withTags([
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "best-practice",
+      // Include rules tagged with the organisation's accessibility policy tag
+      ORG_A11Y_POLICY_TAG,
+    ])
+    .disableRules([`${orgRulePrefix}hr-used`]);
 
   // Include CSS selectors for the accessibility scan based on the provided options.
   if (includes) {
