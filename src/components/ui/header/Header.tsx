@@ -129,7 +129,12 @@ const Header = ({
         ) : (
           <h1 className={styles.title}>{title}</h1>
         )}
-        {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+        {subtitle && (
+          <>
+            <hr />
+            <p className={styles.subtitle}>{subtitle}</p>
+          </>
+        )}
       </div>
     </header>
   );
