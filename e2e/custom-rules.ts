@@ -35,18 +35,6 @@ const CUSTOM_CHECKS: axe.Check[] = [
       },
     },
   },
-  {
-    id: `${orgCheckPrefix}hr-used-evaluate`,
-    // Retained structure, but evaluate to true or adjust logic to avoid unconditional failure
-    evaluate: (node: Element) => node.tagName.toLowerCase() === "hr",
-    metadata: {
-      impact: "minor",
-      messages: {
-        pass: "The hr element is used correctly.",
-        fail: "Use the hr element as a thematic break. Use styled div elements for visual separation instead.",
-      },
-    },
-  },
 ];
 
 const CUSTOM_RULES: axe.Rule[] = [
@@ -77,20 +65,6 @@ const CUSTOM_RULES: axe.Rule[] = [
         "Div elements with an aria-label should have a non-empty role.",
       help: "Add a non-empty role attribute to the div that has an aria-label.",
       helpUrl: "https://your-docs.example/accessibility/div-has-role",
-    },
-  },
-  {
-    id: `${orgRulePrefix}hr-used`,
-    selector: "hr",
-    impact: "minor",
-    tags: ["best-practice", ORG_A11Y_POLICY_TAG],
-    any: [`${orgCheckPrefix}hr-used-evaluate`],
-    all: [],
-    none: [],
-    metadata: {
-      description: "HR elements are used as thematic breaks.",
-      help: "Use the hr element as a thematic break. Use styled div elements for visual separation instead.",
-      helpUrl: "https://your-docs.example/accessibility/hr-used",
     },
   },
 ];
