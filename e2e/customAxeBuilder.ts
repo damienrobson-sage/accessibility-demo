@@ -65,27 +65,33 @@ export const waitForAnimationEnd = (
   timeoutMs = 5000,
   scanSubtree = false,
 ) =>
-  locator.evaluate(async (element, ms) => {
-    const animations = element
-      .getAnimations({ subtree: scanSubtree })
-      .filter(
-        (animation) => animation.effect?.getTiming().iterations !== Infinity,
-      );
-
-    await Promise.race([
-      Promise.all(
-        animations.map((animation) =>
-          animation.finished.catch(() => undefined),
-        ),
-      ),
-      new Promise<never>((_, reject) => {
-        setTimeout(
-          () => reject(new Error(`Animations did not finish within ${ms}ms`)),
-          ms,
+  locator.evaluate(
+    async (
+      element: SVGElement | HTMLElement,
+      { ms, scanSubtree }: { ms: number; scanSubtree: boolean },
+    ) => {
+      const animations = element
+        .getAnimations({ subtree: scanSubtree })
+        .filter(
+          (animation) => animation.effect?.getTiming().iterations !== Infinity,
         );
-      }),
-    ]);
-  }, timeoutMs);
+
+      await Promise.race([
+        Promise.all(
+          animations.map((animation) =>
+            animation.finished.catch(() => undefined),
+          ),
+        ),
+        new Promise<never>((_, reject) => {
+          setTimeout(
+            () => reject(new Error(`Animations did not finish within ${ms}ms`)),
+            ms,
+          );
+        }),
+      ]);
+    },
+    { ms: timeoutMs, scanSubtree },
+  );
 
 // Any external helper functions for the browser context can be added here (raw JavaScript to be passed to evaluate functions in the browser)
 const browserHelpersSource = ``;
@@ -176,6 +182,7 @@ export const scanForAccessibilityIssues = async ({
       "wcag2aa",
       "wcag21a",
       "wcag21aa",
+      "wcag22aa",
       "best-practice",
       // Include rules tagged with the organisation's accessibility policy tag
       ORG_A11Y_POLICY_TAG,
