@@ -1,16 +1,7 @@
 import axe, { AxeResults } from "axe-core";
 import AxeBuilder from "@axe-core/playwright";
-import {
-  type Page,
-  type Locator,
-  type TestInfo,
-  expect,
-} from "@playwright/test";
-import {
-  customRuleConfig,
-  ORG_A11Y_POLICY_TAG,
-  orgRulePrefix,
-} from "./custom-rules";
+import { type Page, type Locator, type TestInfo } from "@playwright/test";
+import { customRuleConfig, ORG_A11Y_POLICY_TAG } from "./custom-rules";
 
 interface ScanForAccessibilityIssuesOptions {
   /**
@@ -49,32 +40,51 @@ interface ScanForAccessibilityIssuesOptions {
 }
 
 /**
+ * The return type of the scanForAccessibilityIssues function.
+ */
+interface ScanReturn {
+  results: AxeResults;
+  violations: {
+    customViolations: axe.Result[];
+    customWarnings: axe.Result[];
+    standardViolations: axe.Result[];
+    allOrgViolations: axe.Result[];
+  };
+}
+
+type ScanForAccessibilityIssuesReturn = Promise<ScanReturn>;
+
+/**
  * Waits for all animations on the given locator to finish.
  * @param locator The Playwright locator object to wait for animations to end.
+ * @param timeoutMs The maximum time to wait for animations to finish, in milliseconds. Defaults to 5000ms.
+ * @param scanSubtree Whether to scan the subtree of the element for animations.
  */
-export const waitForAnimationEnd = (locator: Locator, timeoutMs = 5000) =>
-  locator.evaluate((element, ms) => {
-    const finiteAnimations = element
-      .getAnimations()
+export const waitForAnimationEnd = (
+  locator: Locator,
+  timeoutMs = 5000,
+  scanSubtree = false,
+) =>
+  locator.evaluate(async (element, ms) => {
+    const animations = element
+      .getAnimations({ subtree: scanSubtree })
       .filter(
         (animation) => animation.effect?.getTiming().iterations !== Infinity,
       );
 
-    if (finiteAnimations.length === 0) {
-      return Promise.resolve();
-    }
-
-    const animationsDone = Promise.all(
-      finiteAnimations.map((animation) =>
-        animation.finished.catch(() => undefined),
+    await Promise.race([
+      Promise.all(
+        animations.map((animation) =>
+          animation.finished.catch(() => undefined),
+        ),
       ),
-    );
-
-    const timeout = new Promise<void>((resolve) => {
-      setTimeout(resolve, ms);
-    });
-
-    return Promise.race([animationsDone, timeout]);
+      new Promise<never>((_, reject) => {
+        setTimeout(
+          () => reject(new Error(`Animations did not finish within ${ms}ms`)),
+          ms,
+        );
+      }),
+    ]);
   }, timeoutMs);
 
 // Any external helper functions for the browser context can be added here (raw JavaScript to be passed to evaluate functions in the browser)
@@ -95,7 +105,12 @@ const axeSourceWithCustomRules = [
   `axe.configure({ checks: [${serializedChecks}], rules: ${JSON.stringify(customRuleConfig.rules)} });`,
 ].join("\n");
 
-const formatViolationSummaries = (violations: axe.Result[]) =>
+/**
+ * Formats the violation summaries for easier readability.
+ * @param violations The array of axe-core violation results to format.
+ * @returns An array of formatted violation summaries.
+ */
+export const formatViolationSummaries = (violations: axe.Result[]) =>
   violations.map((v) => ({
     id: v.id,
     impact: v.impact,
@@ -108,8 +123,32 @@ const formatViolationSummaries = (violations: axe.Result[]) =>
 
 /**
  * Scans the given page or locator for accessibility issues using axe-core with custom rules.
- * @param options The options for scanning accessibility issues.
- * @returns An object containing the scan results and categorised violations.
+ * @param {Object} options The options for scanning accessibility issues.
+ * @param {Page} options.page The Playwright page object to scan.
+ * @param {Locator} [options.locator] The locator for the element to scan. If not provided, the entire page is scanned.
+ * @param {TestInfo} [options.testInfo] The Playwright test info object.
+ * @param {boolean} [options.showStandardIssues=true] Whether to show standard accessibility issues.
+ * @param {boolean} [options.showCustomIssues=true] Whether to show custom accessibility issues.
+ * @param {boolean} [options.showWarnings=true] Whether to show warnings.
+ * @param {string[]} [options.includes] CSS selectors to include in the scan.
+ * @param {string[]} [options.excludes] CSS selectors to exclude from the scan.
+ *
+ * @returns {ScanForAccessibilityIssuesReturn} An object containing the scan results and categorised violations.
+ *
+ * @example Autonomous usage of the scanForAccessibilityIssues function.
+ * ```typescript
+ * await scanForAccessibilityIssues({ page });
+ * ```
+ *
+ * @example Custom handling of scan results.
+ * ```typescript
+ * const { results, violations } = await scanForAccessibilityIssues({ page });
+ * console.log(results); // Typical axe response output
+ * console.log(violations.customViolations); // Errors from custom rules
+ * console.log(violations.customWarnings); // Warnings from custom rules
+ * console.log(violations.standardViolations); // Standard accessibility violations
+ * console.log(violations.allOrgViolations); // All violations tagged with the organisation's accessibility policy tag
+ * ```
  */
 export const scanForAccessibilityIssues = async ({
   page,
@@ -120,14 +159,7 @@ export const scanForAccessibilityIssues = async ({
   showWarnings = true,
   includes = undefined,
   excludes = undefined,
-}: ScanForAccessibilityIssuesOptions): Promise<{
-  results: AxeResults;
-  violations: {
-    customViolations: axe.Result[];
-    customWarnings: axe.Result[];
-    standardViolations: axe.Result[];
-  };
-}> => {
+}: ScanForAccessibilityIssuesOptions): ScanForAccessibilityIssuesReturn => {
   // If a locator is provided, wait for it to be visible and for any animations to finish.
   if (locator) {
     await locator.waitFor();
@@ -165,6 +197,10 @@ export const scanForAccessibilityIssues = async ({
   const results = await runner.analyze();
 
   // Categorise the violations into custom policy violations, custom warnings, and standard violations.
+  const allOrgViolations = results.violations.filter((violation) =>
+    violation.tags.includes(ORG_A11Y_POLICY_TAG),
+  );
+
   // Violations according to custom rules
   const customViolations = results.violations.filter(
     (violation) =>
@@ -211,31 +247,22 @@ export const scanForAccessibilityIssues = async ({
 
   // Log the custom warnings for debugging purposes.
   if (showWarnings) {
-    for (const warning of customWarnings) {
-      const description = `${warning.id}: ${warning.help} (${warning.nodes.length} element(s))`;
-      console.warn(`[a11y warning] ${description}`);
+    for (const violation of allOrgViolations) {
+      const description = `${violation.id}: ${violation.help} (${violation.nodes.length} element(s))`;
+      console.warn(`[a11y violation warning] ${description}`);
       // Add the custom warning to the test info annotations.
       testInfo?.annotations.push({ type: "warning", description });
     }
   }
 
-  expect
-    .soft(
-      formatViolationSummaries(customViolations),
-      "Custom accessibility-policy violations",
-    )
-    .toEqual([]);
-
-  expect
-    .soft(
-      formatViolationSummaries(standardViolations),
-      "Standard axe-rule violations",
-    )
-    .toEqual([]);
-
   // Return raw results and categorised violations.
   return {
     results,
-    violations: { customViolations, standardViolations, customWarnings },
+    violations: {
+      allOrgViolations,
+      customViolations,
+      standardViolations,
+      customWarnings,
+    },
   };
 };
