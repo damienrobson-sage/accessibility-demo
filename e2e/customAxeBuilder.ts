@@ -52,19 +52,33 @@ interface ScanForAccessibilityIssuesOptions {
  * Waits for all animations on the given locator to finish.
  * @param locator The Playwright locator object to wait for animations to end.
  */
-export const waitForAnimationEnd = (locator: Locator) =>
-  locator.evaluate((element) =>
-    Promise.all(
-      element
-        .getAnimations()
-        .filter(
-          (animation) =>
-            !animation.effect?.getTiming().iterations ||
-            animation.effect?.getTiming().iterations !== Infinity,
-        )
-        .map((animation) => animation.finished),
-    ),
-  );
+export const waitForAnimationEnd = (locator: Locator, timeoutMs = 5000) =>
+  locator.evaluate((element, ms) => {
+    const finiteAnimations = element
+      .getAnimations()
+      .filter(
+        (animation) => animation.effect?.getTiming().iterations !== Infinity,
+      );
+
+    if (finiteAnimations.length === 0) {
+      return Promise.resolve();
+    }
+
+    const animationsDone = Promise.all(
+      finiteAnimations.map((animation) =>
+        animation.finished.catch(() => undefined),
+      ),
+    );
+
+    const timeout = new Promise<void>((resolve) => {
+      setTimeout(resolve, ms);
+    });
+
+    return Promise.race([animationsDone, timeout]);
+  }, timeoutMs);
+
+// Any external helper functions for the browser context can be added here (raw JavaScript to be passed to evaluate functions in the browser)
+const browserHelpersSource = ``;
 
 // Serialize custom checks for axe-core configuration
 const serializedChecks = customRuleConfig.checks
@@ -75,7 +89,22 @@ const serializedChecks = customRuleConfig.checks
   .join(",");
 
 // Combine the default axe-core source with the serialized custom rules and configuration
-const axeSourceWithCustomRules = `${axe.source};axe.configure({ checks: [${serializedChecks}], rules: ${JSON.stringify(customRuleConfig.rules)} });`;
+const axeSourceWithCustomRules = [
+  axe.source,
+  browserHelpersSource,
+  `axe.configure({ checks: [${serializedChecks}], rules: ${JSON.stringify(customRuleConfig.rules)} });`,
+].join("\n");
+
+const formatViolationSummaries = (violations: axe.Result[]) =>
+  violations.map((v) => ({
+    id: v.id,
+    impact: v.impact,
+    help: v.help,
+    nodes: v.nodes.map((n) => ({
+      target: n.target,
+      failureSummary: n.failureSummary,
+    })),
+  }));
 
 /**
  * Scans the given page or locator for accessibility issues using axe-core with custom rules.
@@ -120,7 +149,7 @@ export const scanForAccessibilityIssues = async ({
       ORG_A11Y_POLICY_TAG,
     ])
     // Disable specific rules that are not relevant for the accessibility scan, or have yet to be discussed.
-    .disableRules([`${orgRulePrefix}hr-used`]);
+    .disableRules([]);
 
   // Include CSS selectors for the accessibility scan based on the provided options.
   if (includes) {
@@ -191,10 +220,18 @@ export const scanForAccessibilityIssues = async ({
   }
 
   expect
-    .soft(customViolations, "Custom accessibility-policy violations")
+    .soft(
+      formatViolationSummaries(customViolations),
+      "Custom accessibility-policy violations",
+    )
     .toEqual([]);
 
-  expect.soft(standardViolations, "Standard axe-rule violations").toEqual([]);
+  expect
+    .soft(
+      formatViolationSummaries(standardViolations),
+      "Standard axe-rule violations",
+    )
+    .toEqual([]);
 
   // Return raw results and categorised violations.
   return {
