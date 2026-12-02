@@ -54,7 +54,16 @@ interface ScanForAccessibilityIssuesOptions {
  */
 export const waitForAnimationEnd = (locator: Locator) =>
   locator.evaluate((element) =>
-    Promise.all(element.getAnimations().map((animation) => animation.finished)),
+    Promise.all(
+      element
+        .getAnimations()
+        .filter(
+          (animation) =>
+            !animation.effect?.getTiming().iterations ||
+            animation.effect?.getTiming().iterations !== Infinity,
+        )
+        .map((animation) => animation.finished),
+    ),
   );
 
 // Serialize custom checks for axe-core configuration
@@ -110,6 +119,7 @@ export const scanForAccessibilityIssues = async ({
       // Include rules tagged with the organisation's accessibility policy tag
       ORG_A11Y_POLICY_TAG,
     ])
+    // Disable specific rules that are not relevant for the accessibility scan, or have yet to be discussed.
     .disableRules([`${orgRulePrefix}hr-used`]);
 
   // Include CSS selectors for the accessibility scan based on the provided options.
