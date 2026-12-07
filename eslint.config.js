@@ -59,6 +59,7 @@ export default defineConfig(
     rules: {
       "a11y/missing-role": "warn",
       "a11y/use-of-hr": "warn",
+      "a11y/skipped-headings": "warn",
     },
   },
   {
