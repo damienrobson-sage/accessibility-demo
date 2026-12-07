@@ -10,6 +10,8 @@ import pluginVitest from "@vitest/eslint-plugin";
 import pluginTestingLibrary from "eslint-plugin-testing-library";
 import pluginJestDom from "eslint-plugin-jest-dom";
 
+import a11y from "./eslint-a11y.js";
+
 export default defineConfig(
   {
     files: ["**/*.@(ts|tsx)"],
@@ -33,6 +35,7 @@ export default defineConfig(
       react: pluginReact,
       "react-hooks": pluginReactHooks,
       "no-unsanitized": pluginNoUnsanitized,
+      a11y,
     },
     languageOptions: {
       globals: {
@@ -53,6 +56,9 @@ export default defineConfig(
       pluginJsxA11y.flatConfigs.recommended,
       pluginNoUnsanitized.configs.recommended,
     ],
+    rules: {
+      "a11y/missing-role": "warn",
+    },
   },
   {
     files: ["**/*.@(test|spec).*"],
