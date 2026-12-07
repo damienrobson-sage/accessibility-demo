@@ -69,6 +69,7 @@ function Dashboard() {
 
       <div aria-label="Open tasks per team member"></div>
       <Box aria-label="Test"></Box>
+      <hr />
 
       <Box as="section" aria-labelledby="revenue-heading" mb={5}>
         {/* A11Y-FAIL (1.3.1 Info and Relationships): heading level skips from h1 to h3. */}
